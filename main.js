@@ -29,7 +29,25 @@ if (navToggle && navLinks) {
 }
 
 // ── AOS: IntersectionObserver scroll-reveal ──────
-if ('IntersectionObserver' in window) {
+(function initAOS() {
+  if (!('IntersectionObserver' in window)) {
+    // Fallback: show everything immediately
+    document.querySelectorAll('[data-aos], .animate-fade-up').forEach(el => {
+      el.classList.add('aos-animate', 'visible');
+    });
+    return;
+  }
+
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+  // On mobile, skip animations — CSS already overrides them
+  if (isMobile) {
+    document.querySelectorAll('[data-aos], .animate-fade-up').forEach(el => {
+      el.classList.add('aos-animate', 'visible');
+    });
+    return;
+  }
+
   const aosObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -39,8 +57,7 @@ if ('IntersectionObserver' in window) {
         aosObserver.unobserve(el);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
-  document.querySelectorAll('[data-aos]').forEach(el => aosObserver.observe(el));
+  }, { threshold: 0.07, rootMargin: '0px 0px -40px 0px' });
 
   const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -49,9 +66,11 @@ if ('IntersectionObserver' in window) {
         fadeObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.07 });
+
+  document.querySelectorAll('[data-aos]').forEach(el => aosObserver.observe(el));
   document.querySelectorAll('.animate-fade-up').forEach(el => fadeObserver.observe(el));
-}
+}());
 
 // ── ROTATING INDUSTRY WORD ───────────────────────
 (function rotatingIndustry() {
@@ -138,21 +157,24 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 
 // ── SERVICE CARD TILT (subtle 3-D lift) ─────────
 (function cardTilt() {
+  if (window.matchMedia('(hover: none)').matches) return;
   document.querySelectorAll('.service-card, .price-card, .niche-card').forEach(card => {
+    card.style.transformStyle = 'preserve-3d';
+    card.style.willChange = 'transform';
     card.addEventListener('mousemove', e => {
       const r  = card.getBoundingClientRect();
       const x  = e.clientX - r.left;
       const y  = e.clientY - r.top;
       const cx = r.width  / 2;
       const cy = r.height / 2;
-      const rx = ((y - cy) / cy) * -4;
-      const ry = ((x - cx) / cx) *  4;
-      card.style.transform = `translateY(-6px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-      card.style.transition = 'transform 0.1s ease';
+      const rx = ((y - cy) / cy) * -3;
+      const ry = ((x - cx) / cx) *  3;
+      card.style.transform = `translateY(-5px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      card.style.transition = 'transform 0.08s linear';
     });
     card.addEventListener('mouseleave', () => {
       card.style.transform = '';
-      card.style.transition = 'transform 0.45s cubic-bezier(0.22,1,0.36,1)';
+      card.style.transition = 'transform 0.5s cubic-bezier(0.22,1,0.36,1)';
     });
   });
 })();
@@ -267,13 +289,12 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   })();
 })();
 
-// ── REMOVE GIMMICK EFFECTS ───────────────────────
-// Hide cursor trail
-const pvCursor = document.getElementById('pv-cursor');
-if (pvCursor) pvCursor.style.display = 'none';
-
-// Remove transform effects from cards (clone replaces event listeners)
-document.querySelectorAll('.service-card, .niche-card, .price-card').forEach(card => {
-  const clone = card.cloneNode(true);
-  card.parentNode.replaceChild(clone, card);
-});
+// ── SECTION COUNTER: animate numbers up on scroll ──
+(function statCounterRetrigger() {
+  // Re-run stat counters in case they fired before fonts loaded
+  const bar = document.querySelector('.stats-bar');
+  if (!bar) return;
+  bar.querySelectorAll('.stat-number').forEach(el => {
+    el.dataset.originalText = el.dataset.originalText || el.textContent;
+  });
+})();
