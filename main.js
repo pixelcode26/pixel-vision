@@ -76,7 +76,7 @@ if (navToggle && navLinks) {
 (function rotatingIndustry() {
   const el = document.getElementById('rotatingIndustry');
   if (!el) return;
-  const words = ['Commercial Real Estate', 'Law Firms', 'Med Spas & Clinics', 'Dental Practices', 'CPA Firms', 'Real Estate Brokers'];
+  const words = ['Commercial Real Estate', 'Law Firms', 'Med Spas & Clinics', 'Dental Practices', 'CPA Firms', 'Real Estate Brokers', 'Limo Companies', 'Event Planners', 'Mobile Detailers', 'Private Chefs'];
   let idx = 0;
 
   function erase(cb) {
