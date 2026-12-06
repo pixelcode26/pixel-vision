@@ -90,444 +90,233 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="chat.css" />
 </head>
 <body>
-
-  <!--
-  ANNOUNCEMENT BAR — uncomment when you have real news to share
-  <div class="announcement-bar" role="banner" aria-label="Announcement">
-    <p><strong>NEW</strong> &nbsp;·&nbsp; Pixel Vision is now accepting clients for Q1 2027. <a href="contact.html">Claim your spot &rarr;</a></p>
-  </div>
-  -->
-
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="/" class="logo">
-        <div class="logo-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="nIris" cx="38%" cy="32%" r="65%">
-      <stop offset="0%" stop-color="#7eefc4"/>
-      <stop offset="45%" stop-color="#3CB371"/>
-      <stop offset="100%" stop-color="#1a5c38"/>
-    </radialGradient>
-  </defs>
-  <path d="M6,24 C12,16 36,16 42,24 C36,32 12,32 6,24 Z" fill="#020c05"/>
-  <circle cx="24" cy="24" r="7.5" fill="url(#nIris)"/>
-  <circle cx="24" cy="24" r="3.2" fill="#000"/>
-  <circle cx="26.5" cy="21.5" r="2" fill="#F5BD02" opacity="0.95"/>
-  <circle cx="27" cy="21" r="0.9" fill="#fff" opacity="0.75"/>
-  <path d="M6,24 C12,16 36,16 42,24 C36,32 12,32 6,24 Z" fill="none" stroke="#3CB371" stroke-width="1.6"/>
-  <circle cx="6" cy="24" r="1.2" fill="#3CB371" opacity="0.7"/>
-  <circle cx="42" cy="24" r="1.2" fill="#3CB371" opacity="0.7"/>
-</svg>
-        </div>
-        <span class="logo-text">Pixel Vision</span>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a href="/" class="brand" aria-label="Pixel Vision home">
+        <svg class="brand-eye" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <radialGradient id="nIris" cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#7eefc4"/>
+              <stop offset="45%" stop-color="#3CB371"/>
+              <stop offset="100%" stop-color="#1a5c38"/>
+            </radialGradient>
+          </defs>
+          <path d="M6,24 C12,16 36,16 42,24 C36,32 12,32 6,24 Z" fill="#020c05"/>
+          <circle cx="24" cy="24" r="7.5" fill="url(#nIris)"/>
+          <circle cx="24" cy="24" r="3.2" fill="#000"/>
+          <circle cx="26.5" cy="21.5" r="2" fill="#F5BD02" opacity="0.95"/>
+          <path d="M6,24 C12,16 36,16 42,24 C36,32 12,32 6,24 Z" fill="none" stroke="#3CB371" stroke-width="1.6"/>
+        </svg>
+        <span>Pixel Vision</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="/" class="nav-link active">Home</a></li>
-        <li><a href="services.html" class="nav-link">Services</a></li>
-        <li><a href="pricing.html" class="nav-link">Pricing</a></li>
-        <li><a href="who-we-serve.html" class="nav-link">Who We Serve</a></li>
-        <li><a href="contact.html" class="nav-link">Contact</a></li>
-        <!-- TODO: update Calendly link when account is confirmed -->
-        <li><a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-primary btn-emerald nav-cta">Book a Free Call</a></li>
+      <button class="menu-btn" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="head-nav" id="navLinks" aria-label="Main">
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="who-we-serve.html">Who we serve</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-green btn-sm">Book a free call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Turn missed calls into booked clients.</h1>
+          <p class="lede">We build your website, online booking and automatic text-back. When you can’t pick up, the customer gets a text with your booking link in seconds, and the job stays with you.</p>
+          <div class="actions">
+            <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-green">Book a free 20-minute call</a>
+            <a href="#included" class="btn btn-ghost">See what’s included</a>
+          </div>
+          <p class="hero-note">For limo services, event planners, venues, med spas, real estate and law firms.</p>
+        </div>
+
+        <figure class="console" aria-label="Example of the system handling a missed call">
+          <div class="console-bar">
+            <span class="console-title">Ellison Car Service</span>
+            <span class="status"><span class="status-dot"></span>Running</span>
+          </div>
+          <ol class="feed">
+            <li class="feed-row">
+              <time class="t">9:41:02 PM</time>
+              <span class="tag tag-amber">Missed call</span>
+              <span class="feed-text">(202) 555-0148 called while you were driving a client</span>
+            </li>
+            <li class="feed-row">
+              <time class="t">9:41:06 PM</time>
+              <span class="tag tag-green">Text sent</span>
+              <div class="sms">Hi, this is Ellison Car Service. Sorry we missed you, we’re with a client right now. Check dates and book here: <u>yourwebsite.com/book</u></div>
+            </li>
+            <li class="feed-row">
+              <time class="t">9:52:18 PM</time>
+              <span class="tag tag-green">Booked</span>
+              <span class="feed-text">Saturday, 7:00 PM. Airport pickup, 3 passengers. Added to your calendar.</span>
+            </li>
+          </ol>
+          <figcaption>Example business. This is what happens on your phone while you’re busy.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap band-grid">
+        <p class="band-lead">Most callers don’t leave a voicemail. They call the next business on the list.</p>
+        <p class="band-text">If you’re driving, cooking, on a job or with a client, you can’t answer every call. Pixel Vision answers for you with a text and a booking link, so you stop losing work you never knew you had.</p>
+      </div>
+    </section>
+
+    <section class="included" id="included">
+      <div class="wrap">
+        <div class="head">
+          <h2>Everything you need to stop losing bookings</h2>
+          <p>Set up around how your business already works. We run it and update it every month.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="mini mini-form" aria-hidden="true">
+              <div class="mf-row"><span>Date</span><b>Sat, Dec 20</b></div>
+              <div class="mf-row"><span>Service</span><b>Airport pickup</b></div>
+              <div class="mf-row"><span>Passengers</span><b>3</b></div>
+              <div class="mf-btn">Request booking</div>
+            </div>
+            <h3>Website with online booking</h3>
+            <p>A fast site where customers pick a date, say what they need and send the request straight to you, day or night.</p>
+          </article>
+          <article class="feature">
+            <div class="mini mini-sms" aria-hidden="true">
+              <div class="ms-missed">Missed call · 9:41 PM</div>
+              <div class="ms-bubble">Sorry we missed you. Book here: yourwebsite.com/book</div>
+              <div class="ms-meta">Delivered in 4 seconds</div>
+            </div>
+            <h3>Missed-call text-back</h3>
+            <p>When you can’t answer, the caller gets a text from your business number with a link to book. They stay with you.</p>
+          </article>
+          <article class="feature">
+            <div class="mini mini-review" aria-hidden="true">
+              <div class="mr-line">Reminder sent · Fri 6:00 PM</div>
+              <div class="mr-line">Review request sent · Sun 10:00 AM</div>
+              <div class="mr-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            </div>
+            <h3>Reminders and review requests</h3>
+            <p>A reminder before each booking and a short review request after it, so no-shows drop and reviews add up.</p>
+          </article>
+          <article class="feature">
+            <div class="mini mini-gbp" aria-hidden="true">
+              <div class="mg-name">Ellison Car Service</div>
+              <div class="mg-sub">Limousine service · Open now</div>
+              <div class="mg-actions"><span>Call</span><span>Book</span><span>Directions</span></div>
+            </div>
+            <h3>Google Business Profile</h3>
+            <p>We set up or clean up your profile so people searching nearby find you and can call or book in one tap.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="wrap">
+        <div class="head">
+          <h2>Live in two to four weeks</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-n">Step 1</span>
+            <h3>Free 20-minute call</h3>
+            <p>You tell us how bookings come in today and where they slip through. No pressure to sign anything.</p>
+          </li>
+          <li>
+            <span class="step-n">Step 2</span>
+            <h3>We build and connect it</h3>
+            <p>Your site, booking page and text-back, set up with your number, prices and photos of your work.</p>
+          </li>
+          <li>
+            <span class="step-n">Step 3</span>
+            <h3>It runs while you work</h3>
+            <p>Every customer gets an answer. We monitor it and update it monthly. Month to month, cancel anytime.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="serve">
+      <div class="wrap">
+        <div class="head">
+          <h2>Built for businesses where one client matters</h2>
+          <p>If you lose jobs when you can’t pick up the phone, we can help.</p>
+        </div>
+        <ul class="chips">
+          <li><a href="who-we-serve.html#luxury-services">Limousine and chauffeur</a></li>
+          <li><a href="who-we-serve.html#luxury-services">Event and wedding planners</a></li>
+          <li><a href="who-we-serve.html#venues">Venues</a></li>
+          <li><a href="who-we-serve.html#luxury-services">Private chefs</a></li>
+          <li><a href="who-we-serve.html#luxury-services">Mobile detailing</a></li>
+          <li><a href="who-we-serve.html#med-spas">Med spas and clinics</a></li>
+          <li><a href="who-we-serve.html#real-estate">Real estate</a></li>
+          <li><a href="who-we-serve.html#law-firms">Law firms</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <div class="cta-panel">
+          <h2>See what we’d build for your business</h2>
+          <p>On a free 20-minute call we’ll look at how your bookings work today and show you exactly what we’d set up.</p>
+          <div class="actions">
+            <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-green">Book a free 20-minute call</a>
+            <a href="mailto:inquiries@pixelvision.agency" class="btn btn-ghost">Email us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <span class="foot-name">Pixel Vision</span>
+        <p>Websites, booking and text-back for service businesses. Washington, DC, working with clients across the US.</p>
+      </div>
+      <ul class="foot-links" aria-label="Pages">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="who-we-serve.html">Who we serve</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <ul class="foot-links" aria-label="Contact">
+        <li><a href="mailto:inquiries@pixelvision.agency">inquiries@pixelvision.agency</a></li>
+        <li><a href="tel:+17577821554">757-782-1554</a></li>
+        <li><a href="https://instagram.com/pixelvision.agency2026" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </div>
-  </nav>
-
-  <section class="hero">
-    <div class="hero-bg">
-      <div class="grid-overlay"></div>
-    </div>
-    <div class="container">
-      <div class="hero-content">
-        <!-- HEADLINE OPTIONS, uncomment the one you want, delete the others -->
-        <!-- Option 1 (active): -->
-        <h1 class="hero-headline">
-          We Build AI Systems That Find Your Next Client, <span class="gradient-text">Before Your Competition Does.</span>
-        </h1>
-        <!-- Option 2:
-        <h1 class="hero-headline">
-          Your Next Deal Is Already Out There. <span class="gradient-text">We Build the AI That Finds It First.</span>
-        </h1>
-        -->
-        <!-- Option 3:
-        <h1 class="hero-headline">
-          AI-Powered Client Acquisition for <span class="gradient-text">America's Most Ambitious Firms.</span>
-        </h1>
-        -->
-        <p class="hero-rotating animate-fade-up delay-2">
-          Built for <span class="rotating-word" id="hero-rotating-word">Law Firms</span><span class="rotating-cursor">|</span>
-        </p>
-        <p class="hero-sub animate-fade-up delay-3">
-          Premium AI-powered websites and client acquisition systems, custom-built for your market.
-        </p>
-        <div class="hero-actions animate-fade-up delay-3">
-          <!-- TODO: update Calendly link when account is confirmed -->
-          <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-primary btn-emerald btn-large">Book a Free Call</a>
-          <a href="services.html" class="btn btn-ghost btn-large">View Services</a>
-        </div>
-        <p class="hero-price animate-fade-up delay-3">
-          Custom pricing based on your business needs.
-        </p>
-      </div>
-      <div class="hero-diagram" aria-hidden="true">
-        <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px;">
-          <rect x="20" y="20" width="360" height="60" rx="6" stroke="rgba(255,255,255,0.1)" stroke-width="1" fill="#0d0d0d"/>
-          <circle cx="38" cy="50" r="5" fill="rgba(255,255,255,0.12)"/>
-          <circle cx="54" cy="50" r="5" fill="rgba(255,255,255,0.12)"/>
-          <circle cx="70" cy="50" r="5" fill="rgba(255,255,255,0.12)"/>
-          <rect x="88" y="44" width="140" height="12" rx="2" fill="rgba(255,255,255,0.05)"/>
-          <rect x="88" y="44" width="80" height="12" rx="2" fill="rgba(60,179,113,0.15)"/>
-          <text x="96" y="55" fill="#3CB371" font-family="monospace" font-size="9">pixelvision.system</text>
-          <rect x="20" y="110" width="80" height="40" rx="4" stroke="rgba(255,255,255,0.12)" stroke-width="1" fill="#0d0d0d"/>
-          <text x="60" y="126" fill="rgba(255,255,255,0.5)" font-family="monospace" font-size="8" text-anchor="middle">PROSPECT</text>
-          <text x="60" y="140" fill="rgba(255,255,255,0.3)" font-family="monospace" font-size="7" text-anchor="middle">IDENTIFIED</text>
-          <line x1="100" y1="130" x2="140" y2="130" stroke="rgba(60,179,113,0.4)" stroke-width="1"/>
-          <polygon points="140,127 148,130 140,133" fill="rgba(60,179,113,0.4)"/>
-          <rect x="150" y="110" width="80" height="40" rx="4" stroke="rgba(60,179,113,0.3)" stroke-width="1" fill="rgba(60,179,113,0.05)"/>
-          <text x="190" y="126" fill="#3CB371" font-family="monospace" font-size="8" text-anchor="middle">OUTREACH</text>
-          <text x="190" y="140" fill="rgba(60,179,113,0.6)" font-family="monospace" font-size="7" text-anchor="middle">AUTOMATED</text>
-          <line x1="230" y1="130" x2="270" y2="130" stroke="rgba(60,179,113,0.4)" stroke-width="1"/>
-          <polygon points="270,127 278,130 270,133" fill="rgba(60,179,113,0.4)"/>
-          <rect x="280" y="110" width="100" height="40" rx="4" stroke="rgba(255,255,255,0.12)" stroke-width="1" fill="#0d0d0d"/>
-          <text x="330" y="126" fill="rgba(255,255,255,0.5)" font-family="monospace" font-size="8" text-anchor="middle">CALL</text>
-          <text x="330" y="140" fill="rgba(255,255,255,0.3)" font-family="monospace" font-size="7" text-anchor="middle">BOOKED</text>
-          <rect x="20" y="180" width="360" height="1" fill="rgba(255,255,255,0.04)"/>
-          <text x="20" y="205" fill="rgba(255,255,255,0.2)" font-family="monospace" font-size="8">STATUS</text>
-          <text x="90" y="205" fill="rgba(255,255,255,0.2)" font-family="monospace" font-size="8">PROSPECTS</text>
-          <text x="200" y="205" fill="rgba(255,255,255,0.2)" font-family="monospace" font-size="8">OUTREACH</text>
-          <text x="300" y="205" fill="rgba(255,255,255,0.2)" font-family="monospace" font-size="8">PIPELINE</text>
-          <text x="20" y="225" fill="#3CB371" font-family="monospace" font-size="9">ACTIVE</text>
-          <text x="90" y="225" fill="rgba(255,255,255,0.6)" font-family="monospace" font-size="9">342</text>
-          <text x="200" y="225" fill="rgba(255,255,255,0.6)" font-family="monospace" font-size="9">24/7</text>
-          <text x="300" y="225" fill="#F5BD02" font-family="monospace" font-size="9">GROWING</text>
-          <rect x="20" y="250" width="360" height="1" fill="rgba(255,255,255,0.04)"/>
-          <text x="20" y="270" fill="rgba(255,255,255,0.15)" font-family="monospace" font-size="7">&#8594; AI agent initialized for target market</text>
-          <text x="20" y="285" fill="rgba(255,255,255,0.15)" font-family="monospace" font-size="7">&#8594; Outreach sequences loaded</text>
-          <text x="20" y="300" fill="rgba(60,179,113,0.5)" font-family="monospace" font-size="7">&#8594; System running_</text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <section class="stats-bar">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-item">
-          <span class="stat-number">24/7</span>
-          <span class="stat-label">AI Systems</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-number">2–4 Week</span>
-          <span class="stat-label">Launch</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-number">100%</span>
-          <span class="stat-label">Custom Built</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-number">Nationwide</span>
-          <span class="stat-label">Service</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════ SYSTEM / FEATURE CARDS ═══════════ -->
-  <section class="pv-section">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-left">
-          <h2 class="section-title">Not Just a Website.<br/>A Complete AI Business System.</h2>
-        </div>
-        <div class="about-right">
-          <p class="about-text">Pixel Vision is a full-service AI agency that helps professional firms use artificial intelligence to identify prospects, automate outreach, and build a consistent client pipeline.</p>
-          <p class="about-text">We don't just build websites. We build complete AI-powered business systems that work 24/7 so you don't have to.</p>
-          <a href="services.html" class="btn btn-outline">Explore Our Systems</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="services-preview section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-          <h2 class="section-title">One Integrated<br/>Client Acquisition System.</h2>
-      </div>
-      <div class="services-grid" style="grid-template-columns: 1fr;">
-        <div class="service-card" data-aos="fade-up" data-aos-delay="100" style="max-width: 760px; margin: 0 auto; width: 100%;">
-          <div class="service-icon">
-            <svg viewBox="0 0 32 32" fill="none"><path d="M4 8h24M4 16h16M4 24h10" stroke="white" stroke-width="1.5" stroke-linecap="round"/><circle cx="26" cy="22" r="5" stroke="#C0C0C0" stroke-width="1.5"/><path d="M29 25l2 2" stroke="#C0C0C0" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <div class="service-tag">Custom Pricing</div>
-          <h3>The Pixel Vision Client Acquisition System</h3>
-          <p>One end-to-end AI system that finds your ideal clients, reaches out with personalized messaging, follows up automatically, books calls on your calendar, and updates your CRM, all without manual effort.</p>
-          <div class="acquisition-flow" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:24px 0;">
-            <span class="flow-chip active">Lead Captured</span>
-            <span class="flow-arrow"></span>
-            <span class="flow-chip">Qualified</span>
-            <span class="flow-arrow"></span>
-            <span class="flow-chip">Personalized Outreach</span>
-            <span class="flow-arrow"></span>
-            <span class="flow-chip">Follow-Up</span>
-            <span class="flow-arrow"></span>
-            <span class="flow-chip">Call Booked</span>
-            <span class="flow-arrow"></span>
-            <span class="flow-chip">CRM Updated</span>
-          </div>
-          <p style="font-size:0.95rem;color:#888;line-height:1.8;">Your website is the foundation of the system: a high-performance, AI-powered presence that converts the traffic your outreach generates. We also run your Instagram, TikTok, and Facebook, from content and posting to paid ads, so social media feeds the same pipeline.</p>
-          <a href="services.html" class="service-link">See how it works</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="how-it-works section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-          <h2 class="section-title">From Zero to<br/>AI-Powered in 4 Steps.</h2>
-      </div>
-      <div class="steps-grid">
-        <div class="step-card" data-aos="fade-up" data-aos-delay="100">
-          <h3>Discovery Call</h3>
-          <p>We learn about your business, your goals, and your ideal client. Free, 20 minutes, no pressure.</p>
-        </div>
-        <div class="step-connector"></div>
-        <div class="step-card" data-aos="fade-up" data-aos-delay="200">
-          <h3>Custom AI System Design</h3>
-          <p>We design a complete AI system specifically built for your business and industry.</p>
-        </div>
-        <div class="step-connector"></div>
-        <div class="step-card" data-aos="fade-up" data-aos-delay="300">
-          <h3>Build &amp; Launch</h3>
-          <p>We build everything, website, AI agents, and automation flows, and launch your system in 2–4 weeks.</p>
-        </div>
-        <div class="step-connector"></div>
-        <div class="step-card" data-aos="fade-up" data-aos-delay="400">
-          <h3>Monthly Optimization</h3>
-          <p>We monitor results, optimize performance, and continuously improve your system every month.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════ HOW IT WORKS ═══════════ -->
-  <section class="pv-section pv-section--alt" id="how-it-works">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-          <h2 class="section-title">Built for Professional Firms<br/>That Compete on Quality.</h2>
-      </div>
-      <div class="niches-grid">
-        <a href="who-we-serve.html#commercial-real-estate" class="niche-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="niche-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none"><rect x="5" y="6" width="22" height="22" rx="1" stroke="white" stroke-width="1.5"/><line x1="5" y1="12" x2="27" y2="12" stroke="white" stroke-width="1.5"/><line x1="5" y1="18" x2="27" y2="18" stroke="white" stroke-width="1.5"/><line x1="5" y1="24" x2="27" y2="24" stroke="white" stroke-width="1.5"/><line x1="11" y1="6" x2="11" y2="28" stroke="white" stroke-width="1.5"/><line x1="21" y1="6" x2="21" y2="28" stroke="white" stroke-width="1.5"/><rect x="12" y="2" width="8" height="4" stroke="white" stroke-width="1.5"/></svg></div>
-          <h3>Commercial Real Estate</h3>
-          <p>Find property owners, investors, and tenants with AI-powered outreach systems.</p>
-        </a>
-        <a href="who-we-serve.html#law-firms" class="niche-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="niche-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none"><line x1="16" y1="2" x2="16" y2="28" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="6" y1="7" x2="26" y2="7" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M6 7L3 17H9L6 7Z" stroke="white" stroke-width="1.5" stroke-linejoin="round" fill="none"/><path d="M26 7L23 17H29L26 7Z" stroke="white" stroke-width="1.5" stroke-linejoin="round" fill="none"/><line x1="10" y1="28" x2="22" y2="28" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-          <h3>Law Firms</h3>
-          <p>AI client acquisition systems built around how legal clients actually search and decide.</p>
-        </a>
-        <a href="who-we-serve.html#med-spas" class="niche-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="niche-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="6" stroke="white" stroke-width="1.5"/><line x1="16" y1="10" x2="16" y2="22" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="16" x2="22" y2="16" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-          <h3>Med Spas &amp; Clinics</h3>
-          <p>Fill your calendar with qualified new patients through automated outreach.</p>
-        </a>
-        <a href="who-we-serve.html#dental" class="niche-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="niche-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none"><path d="M11 4C9 4 6 6 6 10C6 12.5 7 13.5 7 17C7 22 9 28 12 28C13.5 28 14 26 15 23C15.5 21 15.8 20 16 20C16.2 20 16.5 21 17 23C18 26 18.5 28 20 28C23 28 25 22 25 17C25 13.5 26 12.5 26 10C26 6 23 4 21 4C19 4 18 6 16 6C14 6 13 4 11 4Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
-          <h3>Dental Practices</h3>
-          <p>New patient acquisition and appointment booking handled by AI.</p>
-        </a>
-        <a href="who-we-serve.html#real-estate" class="niche-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="niche-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none"><path d="M4 16L16 5L28 16" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 14V27H13V21H19V27H25V14" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>Real Estate</h3>
-          <p>AI that identifies buyers, sellers, and tenants and reaches out on your behalf.</p>
-        </a>
-        <a href="who-we-serve.html#cpa" class="niche-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="niche-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none"><rect x="4" y="20" width="6" height="8" rx="1" stroke="white" stroke-width="1.5"/><rect x="13" y="14" width="6" height="14" rx="1" stroke="white" stroke-width="1.5"/><rect x="22" y="8" width="6" height="20" rx="1" stroke="white" stroke-width="1.5"/><line x1="3" y1="28" x2="30" y2="28" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-          <h3>CPA &amp; Financial</h3>
-          <p>Build a consistent referral pipeline and digital presence simultaneously.</p>
-        </a>
-        <a href="who-we-serve.html#luxury-services" class="niche-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="niche-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none"><rect x="2" y="17" width="28" height="8" rx="2" stroke="white" stroke-width="1.5"/><path d="M6 17v-4a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v4" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="25" r="2.5" stroke="white" stroke-width="1.5"/><circle cx="24" cy="25" r="2.5" stroke="white" stroke-width="1.5"/></svg></div>
-          <h3>Limo &amp; Chauffeur</h3>
-          <p>Never lose a booking to a missed call. Automated text-backs and online booking keep your calendar full.</p>
-        </a>
-        <a href="who-we-serve.html#luxury-services" class="niche-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="niche-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none"><path d="M6 10h20M6 16h14M6 22h8" stroke="white" stroke-width="1.5" stroke-linecap="round"/><circle cx="25" cy="20" r="5" stroke="white" stroke-width="1.5"/><path d="M23 20h4M25 18v4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-          <h3>Event &amp; Wedding Planners</h3>
-          <p>Capture every inquiry from a missed call and turn it into a booked consultation automatically.</p>
-        </a>
-        <a href="who-we-serve.html#luxury-services" class="niche-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="niche-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="4" stroke="white" stroke-width="1.5"/><path d="M8 28c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M24 14l4 2-4 2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>Mobile Detailers &amp; Private Chefs</h3>
-          <p>A professional website, online booking, and automatic reminders built for owners who work in the field.</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════ WHO WE SERVE ═══════════ -->
-  <section class="pv-section">
-    <div class="container">
-      <div class="pv-section__header">
-        <span class="eyebrow">Who We Serve</span>
-        <h2 class="pv-section__h2">Built for businesses where<br>one client changes everything.</h2>
-      </div>
-      <div class="industries-grid">
-        <a href="who-we-serve.html" class="industry-tag">Commercial Real Estate</a>
-        <a href="who-we-serve.html" class="industry-tag">Law Firms</a>
-        <a href="who-we-serve.html" class="industry-tag">Med Spas &amp; Clinics</a>
-        <a href="who-we-serve.html" class="industry-tag">Dental Practices</a>
-        <a href="who-we-serve.html" class="industry-tag">Real Estate</a>
-        <a href="who-we-serve.html" class="industry-tag">CPA &amp; Financial Advisory</a>
-        <a href="who-we-serve.html#luxury-services" class="industry-tag">Limo &amp; Chauffeur</a>
-        <a href="who-we-serve.html#luxury-services" class="industry-tag">Event &amp; Wedding Planners</a>
-        <a href="who-we-serve.html#luxury-services" class="industry-tag">Mobile Detailers</a>
-        <a href="who-we-serve.html#luxury-services" class="industry-tag">Private Chefs</a>
-      </div>
-      <p class="industries-sub">If you work in a high-ticket market, we can build a system for you. <a href="contact.html" class="pv-link">Let's talk</a></p>
-    </div>
-  </section>
-
-  <!-- TEAM, commented out until real team info is ready -->
-  <!--
-  <section class="team section">
-    <div class="container">
-      <div class="section-header">
-          <h2 class="section-title">The People Behind the Systems</h2>
-      </div>
-      <div class="team-grid">
-        <div class="team-card">
-          <div class="team-photo">[TODO: real photo]</div>
-          <h3>[TODO: real name]</h3>
-          <div class="team-title">[TODO: title]</div>
-          <p>[TODO: short bio, 2 sentences max]</p>
-        </div>
-        <div class="team-card">
-          <div class="team-photo">[TODO: real photo]</div>
-          <h3>[TODO: real name]</h3>
-          <div class="team-title">[TODO: title]</div>
-          <p>[TODO: short bio]</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  -->
-
-  <section class="cta-section section">
-    <div class="container">
-      <div class="cta-box" data-aos="fade-up">
-          <!-- CTA HEADLINE OPTIONS, uncomment the one you want -->
-        <!-- Option 1 (active): -->
-        <h2>One New Client Pays for<br/>the Entire System.</h2>
-        <!-- Option 2:
-        <h2>Get a Custom AI Client<br/>Acquisition Plan for Free.</h2>
-        -->
-        <!-- Option 3:
-        <h2>See Exactly What AI Can<br/>Do for Your Business.</h2>
-        -->
-        <p>Book a free 20-minute call and see exactly what Pixel Vision can build for your business. For many clients, a single closed deal covers the entire investment — though results vary by market and effort.</p>
-        <!-- TODO: update Calendly link when account is confirmed -->
-        <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-primary btn-emerald btn-large">Book a Free Strategy Call</a>
-        <p style="margin-top:16px;font-size:0.88rem;color:#777;">On the call, we'll map out a custom AI acquisition plan for your specific business and tell you exactly what to expect.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="/" class="logo">
-            <div class="logo-icon logo-icon-sm">
-              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="nIris" cx="38%" cy="32%" r="65%">
-      <stop offset="0%" stop-color="#7eefc4"/>
-      <stop offset="45%" stop-color="#3CB371"/>
-      <stop offset="100%" stop-color="#1a5c38"/>
-    </radialGradient>
-  </defs>
-  <path d="M6,24 C12,16 36,16 42,24 C36,32 12,32 6,24 Z" fill="#020c05"/>
-  <circle cx="24" cy="24" r="7.5" fill="url(#nIris)"/>
-  <circle cx="24" cy="24" r="3.2" fill="#000"/>
-  <circle cx="26.5" cy="21.5" r="2" fill="#F5BD02" opacity="0.95"/>
-  <circle cx="27" cy="21" r="0.9" fill="#fff" opacity="0.75"/>
-  <path d="M6,24 C12,16 36,16 42,24 C36,32 12,32 6,24 Z" fill="none" stroke="#3CB371" stroke-width="1.6"/>
-  <circle cx="6" cy="24" r="1.2" fill="#3CB371" opacity="0.7"/>
-  <circle cx="42" cy="24" r="1.2" fill="#3CB371" opacity="0.7"/>
-</svg>
-            </div>
-            <span class="logo-text">Pixel Vision</span>
-          </a>
-          <p class="footer-tagline">We build AI systems that find your clients, write your emails, and grow your client pipeline.</p>
-          <div class="footer-contact-info">
-            <a href="mailto:inquiries@pixelvision.agency">inquiries@pixelvision.agency</a>
-            <a href="tel:7577821554">757-782-1554</a>
-            <a href="https://instagram.com/pixelvision.agency2026" target="_blank" rel="noopener">@pixelvision.agency2026</a>
-          </div>
-          
-        </div>
-        <div class="footer-nav">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="pricing.html">Pricing</a></li>
-            <li><a href="who-we-serve.html">Who We Serve</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-services">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="services.html">AI-Powered Website</a></li>
-            <li><a href="services.html">Client Acquisition Agent</a></li>
-            <li><a href="services.html">Email Automation</a></li>
-            <li><a href="services.html#social">Social Media &amp; Ads</a></li>
-            <li><a href="services.html">Monthly Management</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p class="footer-brand-line">Where AI Meets Ambition</p>
-        <p>&copy; 2026 Pixel Vision AI Agency. All rights reserved. &nbsp;|&nbsp; <a href="privacy.html" style="color:inherit;opacity:0.6;">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html" style="color:inherit;opacity:0.6;">Terms of Service</a></p>
-      </div>
+    <div class="wrap foot-base">
+      <span>© 2026 Pixel Vision</span>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
     </div>
   </footer>
 
-  <script src="main.js"></script>
-  <script src="cookie-consent.js"></script>
-  <script src="chatbot.js"></script>
   <script>
-  (function() {
-    const words = ['Law Firms', 'Med Spas', 'Real Estate', 'Dental Practices', 'CPA Firms', 'Commercial RE'];
-    const el = document.getElementById('hero-rotating-word');
-    if (!el) return;
-    let wordIdx = 0, charIdx = 0, deleting = false;
-    function tick() {
-      const target = words[wordIdx];
-      if (!deleting) {
-        el.textContent = target.slice(0, ++charIdx);
-        if (charIdx === target.length) { deleting = true; return setTimeout(tick, 1800); }
-        setTimeout(tick, 80);
-      } else {
-        el.textContent = target.slice(0, --charIdx);
-        if (charIdx === 0) { deleting = false; wordIdx = (wordIdx + 1) % words.length; return setTimeout(tick, 300); }
-        setTimeout(tick, 45);
-      }
-    }
-    setTimeout(tick, 1000);
+  (function () {
+    var btn = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+    btn.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Close' : 'Menu';
+    });
   })();
   </script>
+  <script src="cookie-consent.js"></script>
+  <script src="chatbot.js"></script>
 </body>
 </html>

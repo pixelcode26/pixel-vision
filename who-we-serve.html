@@ -18,367 +18,190 @@
   <meta name="twitter:title" content="AI Systems for Law Firms, Med Spas, Limo Companies, Event Planners &amp; More | Pixel Vision" />
   <meta name="twitter:description" content="Pixel Vision builds AI-powered websites and client acquisition systems for professional firms and owner-operated luxury service businesses nationwide." />
   <meta name="twitter:image" content="https://pixelvision.agency/og-image.png" />
-  <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="chat.css" />
 </head>
 <body>
-
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="/" class="logo">
-        <div class="logo-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="nIris" cx="38%" cy="32%" r="65%">
-      <stop offset="0%" stop-color="#7eefc4"/>
-      <stop offset="45%" stop-color="#3CB371"/>
-      <stop offset="100%" stop-color="#1a5c38"/>
-    </radialGradient>
-  </defs>
-  <path d="M6,24 C12,16 36,16 42,24 C36,32 12,32 6,24 Z" fill="#020c05"/>
-  <circle cx="24" cy="24" r="7.5" fill="url(#nIris)"/>
-  <circle cx="24" cy="24" r="3.2" fill="#000"/>
-  <circle cx="26.5" cy="21.5" r="2" fill="#F5BD02" opacity="0.95"/>
-  <circle cx="27" cy="21" r="0.9" fill="#fff" opacity="0.75"/>
-  <path d="M6,24 C12,16 36,16 42,24 C36,32 12,32 6,24 Z" fill="none" stroke="#3CB371" stroke-width="1.6"/>
-  <circle cx="6" cy="24" r="1.2" fill="#3CB371" opacity="0.7"/>
-  <circle cx="42" cy="24" r="1.2" fill="#3CB371" opacity="0.7"/>
-</svg>
-        </div>
-        <span class="logo-text">Pixel Vision</span>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a href="/" class="brand" aria-label="Pixel Vision home">
+        <svg class="brand-eye" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <radialGradient id="nIris" cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#7eefc4"/>
+              <stop offset="45%" stop-color="#3CB371"/>
+              <stop offset="100%" stop-color="#1a5c38"/>
+            </radialGradient>
+          </defs>
+          <path d="M6,24 C12,16 36,16 42,24 C36,32 12,32 6,24 Z" fill="#020c05"/>
+          <circle cx="24" cy="24" r="7.5" fill="url(#nIris)"/>
+          <circle cx="24" cy="24" r="3.2" fill="#000"/>
+          <circle cx="26.5" cy="21.5" r="2" fill="#F5BD02" opacity="0.95"/>
+          <path d="M6,24 C12,16 36,16 42,24 C36,32 12,32 6,24 Z" fill="none" stroke="#3CB371" stroke-width="1.6"/>
+        </svg>
+        <span>Pixel Vision</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="services.html" class="nav-link">Services</a></li>
-        <li><a href="pricing.html" class="nav-link">Pricing</a></li>
-        <li><a href="who-we-serve.html" class="nav-link active">Who We Serve</a></li>
-        <li><a href="contact.html" class="nav-link">Contact</a></li>
-        <!-- TODO: update Calendly link when account is confirmed -->
-        <li><a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-primary btn-emerald nav-cta">Book a Free Call</a></li>
-      </ul>
+      <button class="menu-btn" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="head-nav" id="navLinks" aria-label="Main">
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="who-we-serve.html" aria-current="page">Who we serve</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-green btn-sm">Book a free call</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <section class="page-hero">
-    <div class="hero-bg">
-      <div class="hero-gradient-orb"></div>
-      <canvas class="hero-canvas" id="heroCanvas"></canvas>
-      <div class="grid-overlay"></div>
-      <div class="hero-noise"></div>
-      <div class="glow glow-1"></div>
-      <div class="glow glow-2"></div>
-      <div class="glow glow-3"></div>
-    </div>
-    <div class="container">
-      <div class="page-hero-content">
-        <div class="section-label animate-fade-up">Who We Serve</div>
-        <h1 class="page-title animate-fade-up delay-1">AI Built for the<br/>Industries That Demand Precision.</h1>
-        <p class="page-sub animate-fade-up delay-2">Every system we build is custom to your industry. No generic templates. AI that understands how your clients think and how your business wins.</p>
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <h1>Built for businesses where one client matters</h1>
+        <p class="lede">Each system is shaped around your industry and how your customers decide. Jump to yours.</p>
+        <ul class="chips ind-index"><li><a href="#luxury-services">Owner-operated services</a></li><li><a href="#venues">Venues</a></li><li><a href="#commercial-real-estate">Commercial real estate</a></li><li><a href="#law-firms">Law firms</a></li><li><a href="#med-spas">Med spas and clinics</a></li><li><a href="#dental">Dental practices</a></li><li><a href="#real-estate">Real estate</a></li><li><a href="#cpa">CPA and financial firms</a></li></ul>
       </div>
-    </div>
-  </section>
-
-  <section class="service-detail section" id="commercial-real-estate">
-    <div class="container"><div class="service-detail-grid">
-      <div class="service-detail-left">
-        <div class="service-tag-large">Primary Focus</div>
-        <h2>Commercial Real Estate</h2>
-        <p class="service-detail-desc">CRE is relationship-driven and high-value, and that is the exact environment where AI outreach systems deliver the most impact.</p>
-        <ul class="service-features">
-          <li>AI prospecting for property owners and investors</li>
-          <li>Automated outreach to qualified leads</li>
-          <li>Deal pipeline management via CRM</li>
-          <li>Follow-up sequences that keep prospects warm</li>
-          <li>Premium digital presence to anchor your credibility</li>
-          <li>Market intelligence and lead scoring</li>
-        </ul>
-        <a href="contact.html" class="btn btn-emerald">Get Started</a>
-      </div>
-      <div class="service-detail-right"><div class="service-visual"><div class="visual-card">
-        <div class="visual-flow">
-          <div class="flow-step"><span>Identify</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step"><span>Outreach</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step active"><span>Deal</span></div>
+    </section>
+    <section class="ind" id="luxury-services">
+      <div class="wrap ind-grid">
+        <div>
+          <span class="ind-kicker">Limousine, detailing, private chefs and event planners</span>
+          <h2>Owner-operated services</h2>
+          <p>When you’re the one doing the work, you can’t always answer the phone. We build the systems that answer for you, so a busy day doesn’t cost you a booking.</p>
+          <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-ghost">Talk about your business</a>
         </div>
-        <div class="visual-metric"><span class="vm-label">Qualified Prospects / Week</span><span class="vm-value">Active pipeline</span></div>
-      </div></div></div>
-    </div></div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <section class="service-detail section" id="law-firms">
-    <div class="container"><div class="service-detail-grid reverse">
-      <div class="service-detail-left">
-        <h2>Law Firms</h2>
-        <p class="service-detail-desc">Legal clients research extensively before reaching out. We build AI systems that position your firm as the obvious choice during that research phase.</p>
-        <ul class="service-features">
-          <li>High-authority website designed for trust</li>
-          <li>AI-driven intake and lead qualification</li>
-          <li>Automated follow-up for unbooked inquiries</li>
-          <li>Practice area landing pages with SEO</li>
-          <li>Attorney profile pages that convert</li>
-          <li>Client intake form integration</li>
-        </ul>
-        <a href="contact.html" class="btn btn-emerald">Get Started</a>
+        <ul class="ticks"><li>Automatic text-back when a call is missed</li><li>Online booking and quote requests</li><li>Google Business Profile set up for local search</li><li>Reminders before each job, reviews after</li><li>Win-back messages before busy seasons</li><li>Month to month, set up and maintained for you</li></ul>
       </div>
-      <div class="service-detail-right"><div class="service-visual"><div class="visual-card">
-        <div class="visual-emails">
-          <div class="email-item"><div class="ei-dot active"></div><span>New consultation request</span></div>
-          <div class="email-item"><div class="ei-dot"></div><span>Follow-up sent automatically</span></div>
-          <div class="email-item"><div class="ei-dot active"></div><span>Call scheduled</span></div>
+    </section>
+    <section class="ind" id="venues">
+      <div class="wrap ind-grid">
+        <div>
+          <span class="ind-kicker">Wedding and event venues</span>
+          <h2>Venues</h2>
+          <p>Couples contact several venues at once and book the one that answers first. We make sure every inquiry gets a fast reply and an easy way to book a tour.</p>
+          <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-ghost">Talk about your business</a>
         </div>
-        <div class="visual-metric"><span class="vm-label">Intake Conversion</span><span class="vm-value">↑ Qualified leads</span></div>
-      </div></div></div>
-    </div></div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <section class="service-detail section" id="med-spas">
-    <div class="container"><div class="service-detail-grid">
-      <div class="service-detail-left">
-        <h2>Med Spas &amp; Clinics</h2>
-        <p class="service-detail-desc">Aesthetic and wellness businesses thrive on social proof, visual presentation, and consistent new patient flow.</p>
-        <ul class="service-features">
-          <li>Visually premium website designed to convert</li>
-          <li>Automated appointment booking integration</li>
-          <li>Patient reactivation outreach sequences</li>
-          <li>Before/after gallery with consent management</li>
-          <li>Online consultation intake forms</li>
-          <li>Review generation automation</li>
-        </ul>
-        <a href="contact.html" class="btn btn-emerald">Get Started</a>
+        <ul class="ticks"><li>Instant replies to tour and date inquiries</li><li>Online tour booking</li><li>Missed-call text-back</li><li>Follow-ups for couples who go quiet</li><li>Review requests after each event</li></ul>
       </div>
-      <div class="service-detail-right"><div class="service-visual"><div class="visual-card">
-        <div class="visual-bar"></div>
-        <div class="visual-lines"><div class="vl vl-1"></div><div class="vl vl-2"></div><div class="vl vl-3"></div></div>
-        <div class="visual-metric"><span class="vm-label">New Patient Bookings</span><span class="vm-value">↑ Automated</span></div>
-      </div></div></div>
-    </div></div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <section class="service-detail section" id="dental">
-    <div class="container"><div class="service-detail-grid reverse">
-      <div class="service-detail-left">
-        <h2>Dental Practices</h2>
-        <p class="service-detail-desc">New patient acquisition is the single biggest lever for dental practice growth. We build systems that identify, reach, and book new patients with AI outreach and automated scheduling.</p>
-        <ul class="service-features">
-          <li>Local SEO-optimized practice website</li>
-          <li>Automated new patient outreach sequences</li>
-          <li>Online scheduling integration</li>
-          <li>Patient reactivation campaigns</li>
-          <li>Insurance verification intake</li>
-          <li>Referral automation</li>
-        </ul>
-        <a href="contact.html" class="btn btn-emerald">Get Started</a>
+    </section>
+    <section class="ind" id="commercial-real-estate">
+      <div class="wrap ind-grid">
+        <div>
+          <span class="ind-kicker">Brokers, investors and property owners</span>
+          <h2>Commercial real estate</h2>
+          <p>CRE is relationship-driven and high-value. A steady flow of the right conversations matters more than volume.</p>
+          <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-ghost">Talk about your business</a>
+        </div>
+        <ul class="ticks"><li>Prospect lists of owners and investors</li><li>Personal outreach and follow-up</li><li>Deal pipeline tracked in one place</li><li>A website that builds credibility</li><li>Follow-ups that keep prospects warm</li></ul>
       </div>
-      <div class="service-detail-right"><div class="service-visual"><div class="visual-card">
-        <div class="visual-flow">
-          <div class="flow-step"><span>Search</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step"><span>Book</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step active"><span>Patient</span></div>
+    </section>
+    <section class="ind" id="law-firms">
+      <div class="wrap ind-grid">
+        <div>
+          <span class="ind-kicker">Small and mid-size practices</span>
+          <h2>Law firms</h2>
+          <p>People research a firm carefully before they reach out. We make sure the first impression is strong and no inquiry waits for a reply.</p>
+          <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-ghost">Talk about your business</a>
         </div>
-        <div class="visual-metric"><span class="vm-label">New Patients / Month</span><span class="vm-value">↑ Growing</span></div>
-      </div></div></div>
-    </div></div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <section class="service-detail section" id="real-estate">
-    <div class="container"><div class="service-detail-grid">
-      <div class="service-detail-left">
-        <h2>Real Estate</h2>
-        <p class="service-detail-desc">Whether you're a broker, agent, or investor, lead generation is everything. We build AI systems that identify buyers, sellers, landlords, and tenants at scale.</p>
-        <ul class="service-features">
-          <li>Automated buyer and seller prospecting</li>
-          <li>AI outreach to off-market property owners</li>
-          <li>Lead capture and CRM integration</li>
-          <li>Listing-focused website with IDX support</li>
-          <li>Follow-up sequences for cold and warm leads</li>
-          <li>Market report automation</li>
-        </ul>
-        <a href="contact.html" class="btn btn-emerald">Get Started</a>
+        <ul class="ticks"><li>A website designed for trust</li><li>Intake forms and inquiry qualification</li><li>Automatic follow-up for unbooked inquiries</li><li>Practice area pages built for search</li><li>Attorney profiles that convert</li></ul>
       </div>
-      <div class="service-detail-right"><div class="service-visual"><div class="visual-card">
-        <div class="visual-chart">
-          <div class="chart-bar" style="height:45%"></div>
-          <div class="chart-bar" style="height:65%"></div>
-          <div class="chart-bar" style="height:80%"></div>
-          <div class="chart-bar" style="height:95%"></div>
+    </section>
+    <section class="ind" id="med-spas">
+      <div class="wrap ind-grid">
+        <div>
+          <span class="ind-kicker">Aesthetic and wellness practices</span>
+          <h2>Med spas and clinics</h2>
+          <p>These businesses run on presentation, reviews and a full calendar. We help with all three.</p>
+          <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-ghost">Talk about your business</a>
         </div>
-        <div class="visual-metric"><span class="vm-label">Leads in Pipeline</span><span class="vm-value">↑ Monthly growth</span></div>
-      </div></div></div>
-    </div></div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <section class="service-detail section" id="cpa">
-    <div class="container"><div class="service-detail-grid reverse">
-      <div class="service-detail-left">
-        <h2>CPA &amp; Financial Firms</h2>
-        <p class="service-detail-desc">Trust is everything in accounting and financial services. We build AI systems that establish your credibility digitally and generate a consistent flow of qualified prospects.</p>
-        <ul class="service-features">
-          <li>Authority-positioning website with thought leadership</li>
-          <li>AI-driven prospect identification</li>
-          <li>Automated outreach to business owners</li>
-          <li>Lead nurture sequences via email</li>
-          <li>Tax season campaign automation</li>
-          <li>Referral partner outreach</li>
-        </ul>
-        <a href="contact.html" class="btn btn-emerald">Get Started</a>
+        <ul class="ticks"><li>A visually premium website</li><li>Online appointment booking</li><li>Reactivation messages for past clients</li><li>Online consultation forms</li><li>Review requests after each visit</li></ul>
       </div>
-      <div class="service-detail-right"><div class="service-visual"><div class="visual-card">
-        <div class="visual-emails">
-          <div class="email-item"><div class="ei-dot active"></div><span>Prospect identified</span></div>
-          <div class="email-item"><div class="ei-dot"></div><span>Outreach initiated</span></div>
-          <div class="email-item"><div class="ei-dot active"></div><span>Consultation booked</span></div>
+    </section>
+    <section class="ind" id="dental">
+      <div class="wrap ind-grid">
+        <div>
+          <span class="ind-kicker">Independent practices</span>
+          <h2>Dental practices</h2>
+          <p>New patients are the biggest lever for growth. We make it easy to find you and book.</p>
+          <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-ghost">Talk about your business</a>
         </div>
-        <div class="visual-metric"><span class="vm-label">Pipeline</span><span class="vm-value">↑ Consistent</span></div>
-      </div></div></div>
-    </div></div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <section class="service-detail section" id="luxury-services">
-    <div class="container">
-      <div class="service-detail-grid">
-        <div class="service-detail-left">
-          <div class="service-tag-large">Owner-Operated Services</div>
-          <h2>Limo &amp; Chauffeur, Event &amp; Wedding Planners, Mobile Detailers, Private Chefs</h2>
-          <p class="service-detail-desc">When you are the business — behind the wheel, at the venue, or in the kitchen — you cannot answer the phone. Every missed call is a job that goes to someone else. We build the system that catches every one of those calls and turns them into bookings while you work.</p>
-          <ul class="service-features">
-            <li>A website you own, with online booking built in</li>
-            <li>Missed-call text-back within seconds, automatically</li>
-            <li>Google Business Profile setup and optimization</li>
-            <li>Reminder texts to clients before every job</li>
-            <li>Review requests sent after each completed job</li>
-            <li>Re-engagement messages for past clients around seasons and events</li>
-          </ul>
-          <p class="service-detail-desc" style="margin-top:20px;font-size:0.95rem;">Month to month. We set it up and keep it running. No technical knowledge required on your end.</p>
-          <a href="contact.html" class="btn btn-emerald">Get Started</a>
+        <ul class="ticks"><li>A practice website built for local search</li><li>Online scheduling</li><li>Reactivation messages for past patients</li><li>New patient intake forms</li><li>Referral and review requests</li></ul>
+      </div>
+    </section>
+    <section class="ind" id="real-estate">
+      <div class="wrap ind-grid">
+        <div>
+          <span class="ind-kicker">Agents, brokers and investors</span>
+          <h2>Real estate</h2>
+          <p>Lead generation is everything. We help you reach buyers, sellers, landlords and tenants and follow up with every one.</p>
+          <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-ghost">Talk about your business</a>
         </div>
-        <div class="service-detail-right">
-          <div class="service-visual">
-            <div class="visual-card">
-              <!-- Missed-call → text-back → booked flow -->
-              <div style="padding:8px 0 16px;">
-                <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:16px;">How it works</div>
-                <div style="display:flex;flex-direction:column;gap:0;">
-                  <div style="display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
-                    <div style="width:36px;height:36px;border-radius:50%;background:rgba(60,179,113,0.1);border:1px solid rgba(60,179,113,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                      <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M2 4a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H6l-4 4V4z" stroke="#3CB371" stroke-width="1.5" stroke-linejoin="round"/></svg>
-                    </div>
-                    <div>
-                      <div style="font-size:0.88rem;font-weight:600;color:#fff;margin-bottom:3px;">Missed Call</div>
-                      <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Client calls while you're on a job</div>
-                    </div>
-                  </div>
-                  <div style="display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
-                    <div style="width:36px;height:36px;border-radius:50%;background:rgba(245,189,2,0.1);border:1px solid rgba(245,189,2,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                      <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M4 4h12v9H4z" stroke="#F5BD02" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 13v3l4-3" stroke="#F5BD02" stroke-width="1.5" stroke-linejoin="round"/></svg>
-                    </div>
-                    <div>
-                      <div style="font-size:0.88rem;font-weight:600;color:#fff;margin-bottom:3px;">Text Back in Seconds</div>
-                      <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Automatic reply with your booking link</div>
-                    </div>
-                  </div>
-                  <div style="display:flex;align-items:flex-start;gap:14px;padding:14px 0;">
-                    <div style="width:36px;height:36px;border-radius:50%;background:rgba(60,179,113,0.15);border:1px solid rgba(60,179,113,0.5);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                      <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M5 3h10a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" stroke="#3CB371" stroke-width="1.5"/><path d="M7 10l2 2 4-4" stroke="#3CB371" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </div>
-                    <div>
-                      <div style="font-size:0.88rem;font-weight:600;color:#3CB371;margin-bottom:3px;">Job Booked</div>
-                      <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Calendar updated, reminder sent automatically</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="visual-metric"><span class="vm-label">Response Time</span><span class="vm-value">Under 30 seconds</span></div>
-            </div>
+        <ul class="ticks"><li>Buyer and seller prospecting</li><li>Outreach to off-market owners</li><li>Lead capture connected to your CRM</li><li>A listing-focused website</li><li>Follow-up for cold and warm leads</li></ul>
+      </div>
+    </section>
+    <section class="ind" id="cpa">
+      <div class="wrap ind-grid">
+        <div>
+          <span class="ind-kicker">Accountants and advisors</span>
+          <h2>CPA and financial firms</h2>
+          <p>Trust decides who gets the client. We build credibility online and keep qualified prospects coming in.</p>
+          <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-ghost">Talk about your business</a>
+        </div>
+        <ul class="ticks"><li>An authority-building website</li><li>Prospect lists of business owners</li><li>Personal outreach and follow-up</li><li>Tax season campaigns</li><li>Referral partner outreach</li></ul>
+      </div>
+    </section>
+    <section class="cta">
+      <div class="wrap">
+        <div class="cta-panel">
+          <h2>Don’t see your industry?</h2>
+          <p>If your business depends on answering customers fast or finding new clients, there’s a good chance we can help. Let’s talk.</p>
+          <div class="actions">
+            <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-green">Book a free 20-minute call</a>
+            <a href="contact.html" class="btn btn-ghost">Send a message</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section class="cta-section section">
-    <div class="container"><div class="cta-box">
-      <div class="cta-glow"></div>
-      <h2>Don't See Your Industry?<br/>Let's Talk Anyway.</h2>
-      <p>If your business depends on finding and closing high-value clients, there's a good chance AI outreach can help.</p>
-      <!-- TODO: update Calendly link when account is confirmed -->
-      <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-primary btn-emerald btn-large">Book a Free Strategy Call</a>
-    </div></div>
-  </section>
-
-  <footer class="footer">
-    <div class="container"><div class="footer-grid">
-      <div class="footer-brand">
-        <a href="/" class="logo"><div class="logo-icon logo-icon-sm"><svg viewBox="0 0 48 48" fill="none"><ellipse cx="24" cy="22" rx="18" ry="11" stroke="#666" stroke-width="2"/><circle cx="24" cy="22" r="6" fill="#303030" opacity="0.9"/><circle cx="24" cy="22" r="2.5" fill="#000"/><rect x="8" y="30" width="3" height="8" fill="#777" rx="1"/><rect x="12" y="27" width="3" height="11" fill="#777" rx="1"/><rect x="19" y="25" width="4" height="13" fill="#777" rx="1"/><rect x="28" y="26" width="4" height="12" fill="#777" rx="1"/><rect x="36" y="27" width="3" height="11" fill="#777" rx="1"/></svg></div><span class="logo-text">Pixel Vision</span></a>
-        <p class="footer-tagline">We build AI systems that find your clients, write your emails, and grow your client pipeline.</p>
-        <div class="footer-contact-info">
-          <a href="mailto:inquiries@pixelvision.agency">inquiries@pixelvision.agency</a>
-          <a href="tel:7577821554">757-782-1554</a>
-          <a href="https://instagram.com/pixelvision.agency2026" target="_blank" rel="noopener">@pixelvision.agency2026</a>
-        </div>
-        
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <span class="foot-name">Pixel Vision</span>
+        <p>Websites, booking and text-back for service businesses. Washington, DC, working with clients across the US.</p>
       </div>
-      <div class="footer-nav"><h4>Navigation</h4><ul>
-        <li><a href="/">Home</a></li><li><a href="services.html">Services</a></li>
-        <li><a href="pricing.html">Pricing</a></li><li><a href="who-we-serve.html">Who We Serve</a></li>
+      <ul class="foot-links" aria-label="Pages">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="who-we-serve.html">Who we serve</a></li>
         <li><a href="contact.html">Contact</a></li>
-      </ul></div>
-      <div class="footer-services"><h4>Services</h4><ul>
-        <li><a href="services.html">AI-Powered Website</a></li>
-        <li><a href="services.html">Client Acquisition Agent</a></li>
-        <li><a href="services.html">Email Automation</a></li>
-        <li><a href="services.html#social">Social Media &amp; Ads</a></li>
-        <li><a href="services.html">Monthly Management</a></li>
-      </ul></div>
+      </ul>
+      <ul class="foot-links" aria-label="Contact">
+        <li><a href="mailto:inquiries@pixelvision.agency">inquiries@pixelvision.agency</a></li>
+        <li><a href="tel:+17577821554">757-782-1554</a></li>
+        <li><a href="https://instagram.com/pixelvision.agency2026" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-brand-line">Where AI Meets Ambition</p>
-      <p>&copy; 2026 Pixel Vision AI Agency. All rights reserved. &nbsp;|&nbsp; <a href="privacy.html" style="color:inherit;opacity:0.6;">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html" style="color:inherit;opacity:0.6;">Terms of Service</a></p>
-    </div></div>
+    <div class="wrap foot-base">
+      <span>© 2026 Pixel Vision</span>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
   </footer>
 
-  <script src="main.js"></script>
-  <script src="cookie-consent.js"></script>
-  <script src="chatbot.js"></script>
   <script>
-  (function(){
-    const canvas=document.getElementById('heroCanvas');
-    if(!canvas)return;
-    const ctx=canvas.getContext('2d');
-    const EM=[60,179,113],SV=[180,180,200];
-    const N=90,MD=150,SP=0.35;
-    let W,H,pts;
-    function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
-    function init(){pts=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*SP*2,vy:(Math.random()-.5)*SP*2,r:Math.random()*1.4+1,em:Math.random()<.28}));}
-    function frame(){
-      ctx.clearRect(0,0,W,H);
-      for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j];const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);if(d>MD)continue;const al=(1-d/MD)*0.32;const[r,g,bl]=(a.em||b.em)?EM:SV;ctx.beginPath();ctx.strokeStyle=`rgba(${r},${g},${bl},${al})`;ctx.lineWidth=0.75;ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
-      for(const p of pts){const[r,g,b]=p.em?EM:SV;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(${r},${g},${b},${p.em?.9:.45})`;ctx.fill();if(p.em){ctx.beginPath();ctx.arc(p.x,p.y,p.r*3.5,0,Math.PI*2);ctx.fillStyle=`rgba(${r},${g},${b},.06)`;ctx.fill();}p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;}
-      requestAnimationFrame(frame);
-    }
-    window.addEventListener('resize',()=>{resize();init();});
-    if(document.readyState==='complete'){resize();init();frame();}
-    else window.addEventListener('load',()=>{resize();init();frame();});
+  (function () {
+    var btn = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+    btn.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Close' : 'Menu';
+    });
   })();
   </script>
+  <script src="cookie-consent.js"></script>
+  <script src="chatbot.js"></script>
 </body>
 </html>
