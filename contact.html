@@ -83,21 +83,65 @@
             </ol>
           </div>
         </div>
-        <form class="form-card" id="contactForm" action="mailto:inquiries@pixelvision.agency" method="post" enctype="text/plain">
-          <h2>Send a message</h2>
-          <p>Fields marked * are required.</p>
-          <div class="fields">
-            <div class="field"><label for="name">Full name *</label><input type="text" id="name" name="name" autocomplete="name" required /></div>
-            <div class="field"><label for="business">Business name *</label><input type="text" id="business" name="business" autocomplete="organization" required /></div>
-            <div class="field"><label for="email">Email *</label><input type="email" id="email" name="email" autocomplete="email" required /></div>
-            <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" /></div>
-            <div class="field full"><label for="industry">Industry *</label>
-              <select id="industry" name="industry" required><option value="">Select your industry</option><option>Limo / chauffeur company</option><option>Event / wedding planner</option><option>Venue</option><option>Mobile detailer</option><option>Private chef</option><option>Med spa / clinic</option><option>Dental practice</option><option>Law firm</option><option>Real estate</option><option>Commercial real estate</option><option>CPA / financial</option><option>Other</option></select></div>
-            <div class="field full"><label for="message">Where are you losing customers or leads today?</label><textarea id="message" name="message" rows="5"></textarea></div>
+        <div class="form-card stepper" id="leadForm" data-endpoint="https://hook.us2.make.com/gomyjabtkk3rqvqduwdk8j942duc7nw0">
+          <div class="step-top">
+            <span class="step-count" id="stepCount">Step 1 of 4</span>
+            <div class="step-bar" aria-hidden="true"><span id="stepBar"></span></div>
           </div>
-          <button type="submit" class="btn btn-green">Send message</button>
-          <p class="form-foot">This opens your email app with your message filled in.</p>
-        </form>
+
+          <form id="leadSteps" novalidate>
+            <fieldset class="q is-active" data-step="1">
+              <legend>What do you need help with?</legend>
+              <div class="choices">
+                <button type="button" class="choice" data-field="need">Missed calls and online booking</button>
+                <button type="button" class="choice" data-field="need">A new website</button>
+                <button type="button" class="choice" data-field="need">Finding new clients</button>
+                <button type="button" class="choice" data-field="need">Social media and ads</button>
+                <button type="button" class="choice" data-field="need">Not sure yet</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-step="2">
+              <legend>What kind of business do you run?</legend>
+              <div class="choices">
+                <button type="button" class="choice" data-field="industry">Limo or chauffeur</button>
+                <button type="button" class="choice" data-field="industry">Event planner or venue</button>
+                <button type="button" class="choice" data-field="industry">Detailing or private chef</button>
+                <button type="button" class="choice" data-field="industry">Med spa or clinic</button>
+                <button type="button" class="choice" data-field="industry">Law, real estate or CPA</button>
+                <button type="button" class="choice" data-field="industry">Something else</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-step="3">
+              <legend>Where should we reach you?</legend>
+              <div class="fields">
+                <div class="field full"><label for="f-phone">Phone *</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required /></div>
+                <div class="field full"><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" /></div>
+              </div>
+              <p class="form-error" id="err3" role="alert"></p>
+              <div class="step-nav"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-green" data-next>Continue</button></div>
+            </fieldset>
+
+            <fieldset class="q" data-step="4">
+              <legend>Last step: who are we talking to?</legend>
+              <div class="fields">
+                <div class="field"><label for="f-name">Your name *</label><input type="text" id="f-name" name="name" autocomplete="name" required /></div>
+                <div class="field"><label for="f-business">Business name</label><input type="text" id="f-business" name="business" autocomplete="organization" /></div>
+                <div class="field full"><label for="f-message">Anything we should know? (optional)</label><textarea id="f-message" name="message" rows="4"></textarea></div>
+              </div>
+              <p class="form-error" id="err4" role="alert"></p>
+              <div class="step-nav"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="submit" class="btn btn-green">Send</button></div>
+            </fieldset>
+          </form>
+
+          <div class="q done" id="leadDone" tabindex="-1">
+            <h2>Got it, thank you.</h2>
+            <p>We’ll reach out within one business day. Want to skip the wait? Pick a time for a free 20-minute call.</p>
+            <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-green">Book a free call</a>
+          </div>
+          <p class="form-foot">Your answers are saved as you go.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -136,6 +180,74 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.textContent = open ? 'Close' : 'Menu';
     });
+  })();
+  </script>
+  <script>
+  (function () {
+    var root = document.getElementById('leadForm');
+    if (!root) return;
+    var url = root.dataset.endpoint;
+    var form = document.getElementById('leadSteps');
+    var steps = Array.prototype.slice.call(form.querySelectorAll('.q'));
+    var bar = document.getElementById('stepBar');
+    var count = document.getElementById('stepCount');
+    var data = { lead_id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), need: '', industry: '' };
+    var cur = 0;
+
+    function send(stage) {
+      var body = new URLSearchParams();
+      Object.keys(data).forEach(function (k) { body.append(k, data[k] || ''); });
+      body.append('stage', stage);
+      body.append('page', location.href);
+      try { fetch(url, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }); } catch (e) {}
+    }
+    function show(i) {
+      steps[cur].classList.remove('is-active');
+      cur = i;
+      steps[cur].classList.add('is-active');
+      count.textContent = 'Step ' + (cur + 1) + ' of ' + steps.length;
+      bar.style.width = ((cur + 1) / steps.length * 100) + '%';
+      var first = steps[cur].querySelector('input, .choice');
+      if (first) first.focus();
+    }
+    form.addEventListener('click', function (e) {
+      var c = e.target.closest('.choice');
+      if (c) {
+        data[c.dataset.field] = c.textContent.trim();
+        c.parentNode.querySelectorAll('.choice').forEach(function (x) { x.classList.toggle('is-picked', x === c); });
+        setTimeout(function () { show(cur + 1); }, 180);
+        return;
+      }
+      if (e.target.closest('[data-back]')) { show(Math.max(0, cur - 1)); return; }
+      if (e.target.closest('[data-next]')) {
+        var phone = document.getElementById('f-phone').value.trim();
+        var err = document.getElementById('err3');
+        if (phone.replace(/\D/g, '').length < 7) { err.textContent = 'Please enter a phone number we can text or call.'; document.getElementById('f-phone').focus(); return; }
+        err.textContent = '';
+        data.phone = phone;
+        data.email = document.getElementById('f-email').value.trim();
+        send('contact');
+        show(cur + 1);
+      }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('f-name').value.trim();
+      var err = document.getElementById('err4');
+      if (!name) { err.textContent = 'Please add your name.'; document.getElementById('f-name').focus(); return; }
+      err.textContent = '';
+      data.name = name;
+      data.business = document.getElementById('f-business').value.trim();
+      data.message = document.getElementById('f-message').value.trim();
+      send('done');
+      form.hidden = true;
+      root.querySelector('.step-top').hidden = true;
+      root.querySelector('.form-foot').hidden = true;
+      var done = document.getElementById('leadDone');
+      done.classList.add('is-active');
+      done.focus();
+    });
+    bar.style.width = (1 / steps.length * 100) + '%';
   })();
   </script>
   <script src="cookie-consent.js"></script>
