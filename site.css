@@ -354,3 +354,32 @@ section { border-top: 1px solid var(--line); }
   .ind .ticks, .fields { grid-template-columns: 1fr; }
   .form-card, .info-card { padding: 22px; }
 }
+
+/* Step-by-step contact form */
+.stepper fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.stepper .q { display: none; }
+.stepper .q.is-active { display: block; }
+.stepper legend, .stepper .done h2 { font: 700 1.5rem/1.2 var(--display); letter-spacing: -0.02em; padding: 0; margin-bottom: 22px; }
+.step-top { margin-bottom: 26px; }
+.step-count { font: 0.76rem var(--mono); color: var(--emerald); }
+.step-bar { height: 3px; background: var(--line-2); border-radius: 3px; margin-top: 10px; overflow: hidden; }
+.step-bar span { display: block; height: 100%; width: 25%; background: var(--emerald); transition: width .3s ease; }
+.choices { display: grid; gap: 10px; }
+.choice {
+  text-align: left; cursor: pointer; width: 100%;
+  background: #070908; color: var(--text);
+  border: 1px solid var(--line-2); border-radius: 10px; padding: 15px 16px;
+  font: 500 0.98rem var(--sans);
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.choice:hover { border-color: rgba(60,179,113,0.6); }
+.choice.is-picked { border-color: var(--emerald); background: var(--emerald-soft); }
+.step-nav { display: flex; gap: 10px; margin-top: 22px; }
+.stepper .step-nav .btn { margin-top: 0; width: auto; flex: 1; }
+.form-error { color: #ff8a80; font-size: 0.88rem; min-height: 1.2em; margin-top: 10px; }
+.stepper .done p { color: var(--muted); margin-bottom: 22px; }
+.stepper .done .btn { width: auto; }
+.stepper .done:focus { outline: none; }
+button.btn-ghost { background: transparent; }
+.stepper .step-nav .btn-ghost { border: 1px solid var(--line-2); }
+@media (max-width: 960px) { .contact-grid > .stepper { order: -1; } }
