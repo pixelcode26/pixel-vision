@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=20261207" />
+  <link rel="stylesheet" href="site.css?v=20261207b" />
+  <link rel="stylesheet" href="bold.css?v=20261207b" />
   <link rel="stylesheet" href="chat.css" />
 </head>
 <body>
@@ -57,6 +58,7 @@
 
   <main>
     <section class="page-hero">
+      <span class="hero-word" aria-hidden="true">Hello</span>
       <div class="wrap">
         <h1>Tell us about your business</h1>
         <p class="lede">Send a message or book a free 20-minute call. We reply within one business day.</p>
@@ -65,7 +67,7 @@
     <section class="contact-sec">
       <div class="wrap contact-grid">
         <div>
-          <div class="info-card">
+          <div class="info-card block-green">
             <h2>Reach us directly</h2>
             <div class="info-list">
               <div><span>Email</span><a href="mailto:inquiries@pixelvision.agency">inquiries@pixelvision.agency</a></div>
@@ -169,6 +171,7 @@
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
     </div>
+    <div class="wrap" aria-hidden="true"><div class="foot-mark">Pixel Vision</div></div>
   </footer>
 
   <script>
@@ -250,6 +253,7 @@
     bar.style.width = (1 / steps.length * 100) + '%';
   })();
   </script>
+  <script src="site.js?v=20261207b"></script>
   <script src="cookie-consent.js"></script>
   <script src="chatbot.js"></script>
 </body>
