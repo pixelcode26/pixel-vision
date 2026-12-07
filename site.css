@@ -383,3 +383,84 @@ section { border-top: 1px solid var(--line); }
 button.btn-ghost { background: transparent; }
 .stepper .step-nav .btn-ghost { border: 1px solid var(--line-2); }
 @media (max-width: 960px) { .contact-grid > .stepper { order: -1; } }
+
+/* ══════════ COLOR PASS: bring the brand's green and gold back ══════════ */
+:root {
+  --emerald-glow: rgba(60, 179, 113, 0.35);
+  --gold-glow: rgba(245, 189, 2, 0.22);
+}
+
+/* Hero: green and gold light behind the content, grid tinted green */
+.hero, .page-hero { overflow: hidden; }
+.hero::before, .page-hero::before {
+  background-image:
+    linear-gradient(rgba(60,179,113,0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(60,179,113,0.10) 1px, transparent 1px);
+}
+.hero::after, .page-hero::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 900px; height: 900px; right: -220px; top: -360px;
+  background:
+    radial-gradient(closest-side, rgba(60,179,113,0.28), transparent 70%),
+    radial-gradient(closest-side at 30% 70%, rgba(245,189,2,0.14), transparent 60%);
+  filter: blur(10px);
+}
+.page-hero::after { width: 760px; height: 760px; right: -260px; top: -420px; }
+
+/* Headline gets the brand gradient as an underline bar, not a recolored word */
+.hero h1::after, .page-hero h1::after {
+  content: ""; display: block; width: 88px; height: 4px; margin-top: 26px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--emerald), var(--gold));
+}
+
+/* Buttons glow in brand green */
+.btn-green { box-shadow: 0 8px 28px -8px var(--emerald-glow); }
+.btn-green:hover { box-shadow: 0 10px 34px -6px rgba(60,179,113,0.5); }
+
+/* Console: green frame and glow */
+.console {
+  border-color: rgba(60,179,113,0.45);
+  box-shadow: 0 0 0 1px rgba(60,179,113,0.08), 0 30px 80px -20px var(--emerald-glow);
+}
+.console-bar { background: linear-gradient(90deg, rgba(60,179,113,0.12), rgba(245,189,2,0.05)); }
+
+/* Problem band: green-tinted strip */
+.band { background: linear-gradient(90deg, rgba(60,179,113,0.10), rgba(60,179,113,0.02) 60%, rgba(245,189,2,0.06)); }
+.band-lead { color: #fff; }
+.band-lead::first-line { color: var(--emerald); }
+
+/* Feature cards: alternating green / gold top edge and tinted screens */
+.feature { position: relative; overflow: hidden; }
+.feature::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--emerald); }
+.feature:nth-child(even)::before { background: var(--gold); }
+.feature .mini { background: radial-gradient(120% 90% at 50% 0%, rgba(60,179,113,0.10), #070908 70%); }
+.feature:nth-child(even) .mini { background: radial-gradient(120% 90% at 50% 0%, rgba(245,189,2,0.09), #070908 70%); }
+
+/* Steps: gold numbers on tinted cards */
+.steps li { background: linear-gradient(180deg, rgba(60,179,113,0.08), var(--panel) 55%); border-color: rgba(60,179,113,0.22); }
+.step-n { color: var(--gold); }
+
+/* Chips: filled green */
+.chips a { background: var(--emerald-soft); border-color: rgba(60,179,113,0.35); }
+.chips a:hover { background: rgba(60,179,113,0.2); color: #fff; }
+
+/* CTA: stronger green panel */
+.cta-panel {
+  border-color: rgba(60,179,113,0.55);
+  background:
+    radial-gradient(80% 120% at 50% 0%, rgba(60,179,113,0.22), transparent 70%),
+    radial-gradient(60% 80% at 100% 100%, rgba(245,189,2,0.10), transparent 70%),
+    var(--panel);
+}
+
+/* Inner pages */
+.svc-visual { border-color: rgba(60,179,113,0.35); box-shadow: 0 24px 60px -24px var(--emerald-glow); }
+.svc:nth-of-type(odd) .svc-visual { border-color: rgba(245,189,2,0.35); box-shadow: 0 24px 60px -24px var(--gold-glow); }
+.svc-n, .ind-kicker { color: var(--gold); }
+.plan.featured { box-shadow: 0 24px 60px -24px var(--emerald-glow); }
+.ind:nth-of-type(even) { background: linear-gradient(90deg, rgba(60,179,113,0.06), transparent 60%); }
+.form-card.stepper { border-color: rgba(60,179,113,0.45); box-shadow: 0 24px 60px -24px var(--emerald-glow); }
+
+@media (max-width: 760px) {
+  .hero::after { width: 520px; height: 520px; right: -200px; top: -200px; }
+}
