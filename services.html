@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=20261207" />
+  <link rel="stylesheet" href="site.css?v=20261207b" />
+  <link rel="stylesheet" href="bold.css?v=20261207b" />
   <link rel="stylesheet" href="chat.css" />
 </head>
 <body>
@@ -57,10 +58,14 @@
 
   <main>
     <section class="page-hero">
+      <span class="hero-word" aria-hidden="true">Services</span>
       <div class="wrap">
         <h1>Systems that answer, book and follow up for you</h1>
         <p class="lede">Every system is built around your business and the way you already take clients. Pick one or combine them.</p>
       </div>
+    </section>
+    <section class="ticker" aria-label="Industries we work with">
+      <div class="ticker-track"><div style="display:flex"><span>Limousine and chauffeur</span><span>Exotic car rentals</span><span>Wedding planners</span><span>Event planners</span><span>Venues</span><span>Private chefs</span><span>Mobile detailing</span><span>Med spas</span><span>Real estate</span><span>Law firms</span></div><div style="display:flex" aria-hidden="true"><span>Limousine and chauffeur</span><span>Exotic car rentals</span><span>Wedding planners</span><span>Event planners</span><span>Venues</span><span>Private chefs</span><span>Mobile detailing</span><span>Med spas</span><span>Real estate</span><span>Law firms</span></div></div>
     </section>
     <section class="svc">
       <div class="wrap svc-grid">
@@ -75,7 +80,7 @@
      <div class="mini mini-form"><div class="mf-row"><span>Date</span><b>Sat, Dec 20</b></div><div class="mf-row"><span>Service</span><b>Airport pickup</b></div><div class="mf-row"><span>Passengers</span><b>3</b></div><div class="mf-row"><span>Pickup</span><b>Dulles, Terminal 1</b></div><div class="mf-btn">Request booking</div></div></div>
       </div>
     </section>
-    <section class="svc">
+    <section class="svc block-green">
       <div class="wrap svc-grid">
         <div>
           <span class="svc-n">Service 2</span>
@@ -102,7 +107,7 @@
      <div class="log" style="margin-top:22px"><div>Follow-up 2 sent to a new prospect<b>Auto</b></div><div>Reply received, flagged for you<b>New</b></div><div>Call added to your calendar<b>Booked</b></div></div></div>
       </div>
     </section>
-    <section class="svc">
+    <section class="svc block-gold">
       <div class="wrap svc-grid">
         <div>
           <span class="svc-n">Service 4</span>
@@ -128,7 +133,7 @@
      <div class="log"><div>Every system checked and tested<b>Done</b></div><div>New holiday prices added<b>Done</b></div><div>Text-back message improved<b>Done</b></div><div>Monthly report sent to you<b>Done</b></div></div></div>
       </div>
     </section>
-    <section class="cta">
+    <section class="cta block-gold">
       <div class="wrap">
         <div class="cta-panel">
           <h2>Not sure which one you need?</h2>
@@ -165,6 +170,7 @@
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
     </div>
+    <div class="wrap" aria-hidden="true"><div class="foot-mark">Pixel Vision</div></div>
   </footer>
 
   <script>
@@ -178,6 +184,7 @@
     });
   })();
   </script>
+  <script src="site.js?v=20261207b"></script>
   <script src="cookie-consent.js"></script>
   <script src="chatbot.js"></script>
 </body>

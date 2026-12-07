@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=20261207" />
+  <link rel="stylesheet" href="site.css?v=20261207b" />
+  <link rel="stylesheet" href="bold.css?v=20261207b" />
   <link rel="stylesheet" href="chat.css" />
 </head>
 <body>
@@ -57,10 +58,14 @@
 
   <main>
     <section class="page-hero">
+      <span class="hero-word" aria-hidden="true">Pricing</span>
       <div class="wrap">
         <h1>Priced for your business, not a template</h1>
         <p class="lede">Every system is quoted for your business and goals. Book a free call and you’ll get an exact number, with no obligation.</p>
       </div>
+    </section>
+    <section class="ticker" aria-label="Industries we work with">
+      <div class="ticker-track"><div style="display:flex"><span>Limousine and chauffeur</span><span>Exotic car rentals</span><span>Wedding planners</span><span>Event planners</span><span>Venues</span><span>Private chefs</span><span>Mobile detailing</span><span>Med spas</span><span>Real estate</span><span>Law firms</span></div><div style="display:flex" aria-hidden="true"><span>Limousine and chauffeur</span><span>Exotic car rentals</span><span>Wedding planners</span><span>Event planners</span><span>Venues</span><span>Private chefs</span><span>Mobile detailing</span><span>Med spas</span><span>Real estate</span><span>Law firms</span></div></div>
     </section>
     <section class="price-sec">
       <div class="wrap">
@@ -111,13 +116,30 @@
           </article></div>
       </div>
     </section>
+    <section class="calc" id="calculator">
+      <div class="wrap calc-grid">
+        <form id="calcForm" onsubmit="return false">
+          <h2>What are missed calls costing you?</h2>
+          <p class="sub">Move the sliders to match your business. Nothing is sent anywhere.</p>
+          <div class="slider"><label for="rMissed">Calls you miss in a week <output id="oMissed">5</output></label><input type="range" id="rMissed" min="1" max="40" value="5"></div>
+          <div class="slider"><label for="rValue">Average booking value <output id="oValue">$400</output></label><input type="range" id="rValue" min="50" max="5000" step="50" value="400"></div>
+          <div class="slider"><label for="rLost">Callers who book someone else <output id="oLost">50%</output></label><input type="range" id="rLost" min="10" max="90" step="5" value="50"></div>
+        </form>
+        <div class="calc-out" aria-live="polite">
+          <span class="lbl">Bookings going to someone else each year</span>
+          <div class="calc-num" id="calcNum">$52,000</div>
+          <p>An estimate from your numbers. A text-back in seconds keeps more of those callers with you instead of the next business on the list.</p>
+          <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn">Book a free 20-minute call</a>
+        </div>
+      </div>
+    </section>
     <section class="price-sec">
       <div class="wrap">
         <div class="head"><h2>Questions before you start</h2></div>
         <div class="faq"><details><summary>How long does it take to launch?</summary><p>Most systems go live in two to four weeks. Larger projects can take six to eight weeks depending on what we connect.</p></details><details><summary>Is there a long contract?</summary><p>No. Ongoing plans are month to month, and you can cancel anytime.</p></details><details><summary>Do I need any technical knowledge?</summary><p>None. We build, launch and maintain everything. You keep running your business and get the bookings and leads.</p></details><details><summary>Can I start with just the website?</summary><p>Yes. Many businesses start with the website and booking, then add text-back or follow-up once they see it working.</p></details><details><summary>How will I know it’s working?</summary><p>You get a monthly report showing the calls answered, bookings made and leads followed up, so you can see the results in numbers.</p></details></div>
       </div>
     </section>
-    <section class="cta">
+    <section class="cta block-gold">
       <div class="wrap">
         <div class="cta-panel">
           <h2>Get an exact price on a free call</h2>
@@ -154,6 +176,7 @@
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
     </div>
+    <div class="wrap" aria-hidden="true"><div class="foot-mark">Pixel Vision</div></div>
   </footer>
 
   <script>
@@ -167,6 +190,7 @@
     });
   })();
   </script>
+  <script src="site.js?v=20261207b"></script>
   <script src="cookie-consent.js"></script>
   <script src="chatbot.js"></script>
 </body>

@@ -93,7 +93,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=20261207" />
+  <link rel="stylesheet" href="site.css?v=20261207b" />
+  <link rel="stylesheet" href="bold.css?v=20261207b" />
   <link rel="stylesheet" href="chat.css" />
 </head>
 <body>
@@ -131,49 +132,58 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1>Turn missed calls into booked clients.</h1>
+          <h1>Turn missed calls into booked <span class="rot" data-words="clients|rides|weddings|events|consults|clients">clients</span>.</h1>
           <p class="lede">We build your website, online booking and automatic text-back. When you can’t pick up, the customer gets a text with your booking link in seconds, and the job stays with you.</p>
           <div class="actions">
             <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn btn-green">Book a free 20-minute call</a>
-            <a href="#included" class="btn btn-ghost">See what’s included</a>
+            <a href="#calculator" class="btn btn-ghost">See what you’re losing</a>
           </div>
           <p class="hero-note">For limo services, event planners, venues, med spas, real estate and law firms.</p>
         </div>
 
-        <figure class="console" aria-label="Example of the system handling a missed call">
-          <div class="console-bar">
-            <span class="console-title">Ellison Car Service</span>
-            <span class="status"><span class="status-dot"></span>Running</span>
-          </div>
-          <ol class="feed">
-            <li class="feed-row">
-              <time class="t">9:41:02 PM</time>
-              <span class="tag tag-amber">Missed call</span>
-              <span class="feed-text">(202) 555-0148 called while you were driving a client</span>
-            </li>
-            <li class="feed-row">
-              <time class="t">9:41:06 PM</time>
-              <span class="tag tag-green">Text sent</span>
-              <div class="sms">Hi, this is Ellison Car Service. Sorry we missed you, we’re with a client right now. Check dates and book here: <u>yourwebsite.com/book</u></div>
-            </li>
-            <li class="feed-row">
-              <time class="t">9:52:18 PM</time>
-              <span class="tag tag-green">Booked</span>
-              <span class="feed-text">Saturday, 7:00 PM. Airport pickup, 3 passengers. Added to your calendar.</span>
-            </li>
-          </ol>
-          <figcaption>Example business. This is what happens on your phone while you’re busy.</figcaption>
-        </figure>
+        <div class="phone-stage">
+          <span class="sticker sticker-a" aria-hidden="true">Answered in 4 seconds</span>
+          <span class="sticker sticker-b" aria-hidden="true">+1 booking</span>
+          <figure class="phone" aria-label="Example: a missed call turns into a booking by text">
+            <div class="ph-notch"></div>
+            <div class="ph-head"><span class="ph-av">EC</span><div><b>Ellison Car Service</b><small>Example business</small></div></div>
+            <div class="ph-body">
+              <div class="ph-call" data-s="1"><div class="ring">Missed call · 9:41 PM</div><div class="num">(202) 555-0148</div><div class="miss">You were driving a client</div></div>
+              <div class="bub out" data-s="2">Hi, this is Ellison Car Service. Sorry we missed you, we’re with a client. Book here: yourwebsite.com/book</div>
+              <div class="bub in" data-s="3">Perfect. Saturday 7pm, 3 people, airport pickup.</div>
+              <div class="ph-booked" data-s="4"><span class="chk">✓</span><div><b>Booked: Sat, 7:00 PM</b><span>Added to your calendar</span></div></div>
+            </div>
+          </figure>
+        </div>
       </div>
     </section>
-
-    <section class="band">
+    <section class="ticker" aria-label="Industries we work with">
+      <div class="ticker-track"><div style="display:flex"><span>Limousine and chauffeur</span><span>Exotic car rentals</span><span>Wedding planners</span><span>Event planners</span><span>Venues</span><span>Private chefs</span><span>Mobile detailing</span><span>Med spas</span><span>Real estate</span><span>Law firms</span></div><div style="display:flex" aria-hidden="true"><span>Limousine and chauffeur</span><span>Exotic car rentals</span><span>Wedding planners</span><span>Event planners</span><span>Venues</span><span>Private chefs</span><span>Mobile detailing</span><span>Med spas</span><span>Real estate</span><span>Law firms</span></div></div>
+    </section>
+    <section class="band block-green">
       <div class="wrap band-grid">
         <p class="band-lead">Most callers don’t leave a voicemail. They call the next business on the list.</p>
         <p class="band-text">If you’re driving, cooking, on a job or with a client, you can’t answer every call. Pixel Vision answers for you with a text and a booking link, so you stop losing work you never knew you had.</p>
       </div>
     </section>
 
+    <section class="calc" id="calculator">
+      <div class="wrap calc-grid">
+        <form id="calcForm" onsubmit="return false">
+          <h2>What are missed calls costing you?</h2>
+          <p class="sub">Move the sliders to match your business. Nothing is sent anywhere.</p>
+          <div class="slider"><label for="rMissed">Calls you miss in a week <output id="oMissed">5</output></label><input type="range" id="rMissed" min="1" max="40" value="5"></div>
+          <div class="slider"><label for="rValue">Average booking value <output id="oValue">$400</output></label><input type="range" id="rValue" min="50" max="5000" step="50" value="400"></div>
+          <div class="slider"><label for="rLost">Callers who book someone else <output id="oLost">50%</output></label><input type="range" id="rLost" min="10" max="90" step="5" value="50"></div>
+        </form>
+        <div class="calc-out" aria-live="polite">
+          <span class="lbl">Bookings going to someone else each year</span>
+          <div class="calc-num" id="calcNum">$52,000</div>
+          <p>An estimate from your numbers. A text-back in seconds keeps more of those callers with you instead of the next business on the list.</p>
+          <a href="https://calendly.com/pixelvision2026" target="_blank" rel="noopener" class="btn">Book a free 20-minute call</a>
+        </div>
+      </div>
+    </section>
     <section class="included" id="included">
       <div class="wrap">
         <div class="head">
@@ -229,17 +239,17 @@
         </div>
         <ol class="steps">
           <li>
-            <span class="step-n">Step 1</span>
+            <span class="step-n" aria-label="Step 1">1</span>
             <h3>Free 20-minute call</h3>
             <p>You tell us how bookings come in today and where they slip through. No pressure to sign anything.</p>
           </li>
           <li>
-            <span class="step-n">Step 2</span>
+            <span class="step-n" aria-label="Step 2">2</span>
             <h3>We build and connect it</h3>
             <p>Your site, booking page and text-back, set up with your number, prices and photos of your work.</p>
           </li>
           <li>
-            <span class="step-n">Step 3</span>
+            <span class="step-n" aria-label="Step 3">3</span>
             <h3>It runs while you work</h3>
             <p>Every customer gets an answer. We monitor it and update it monthly. Month to month, cancel anytime.</p>
           </li>
@@ -266,7 +276,7 @@
       </div>
     </section>
 
-    <section class="cta">
+    <section class="cta block-gold">
       <div class="wrap">
         <div class="cta-panel">
           <h2>See what we’d build for your business</h2>
@@ -303,6 +313,7 @@
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
     </div>
+    <div class="wrap" aria-hidden="true"><div class="foot-mark">Pixel Vision</div></div>
   </footer>
 
   <script>
@@ -316,6 +327,7 @@
     });
   })();
   </script>
+  <script src="site.js?v=20261207b"></script>
   <script src="cookie-consent.js"></script>
   <script src="chatbot.js"></script>
 </body>
