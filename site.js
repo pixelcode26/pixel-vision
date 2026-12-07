@@ -18,7 +18,7 @@
 
   // Rotating word in the headline
   var rot = document.querySelector('.rot');
-  if (rot && !reduce) {
+  if (rot && !reduce && rot.getAttribute('data-words')) {
     var words = (rot.getAttribute('data-words') || '').split('|').filter(Boolean);
     var w = 0;
     setInterval(function () {
