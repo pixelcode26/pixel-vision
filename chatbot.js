@@ -196,7 +196,7 @@
  // CONTACT 
  {
  keys: ['contact', 'reach', 'talk', 'speak', 'phone', 'number', 'email address', 'get in touch', 'message'],
- answer: "You can reach us directly:<br><br> <a href='mailto:inquiries@pixelvision.agency' style='color:var(--emerald)'>inquiries@pixelvision.agency</a><br> <a href='tel:7577821554' style='color:var(--emerald)'>757-782-1554</a><br><br>Or if you'd prefer, book a free strategy call and we'll set up a time to talk. <a href='contact.html' style='color:var(--emerald)'>Contact Page</a>",
+ answer: "You can reach us directly:<br><br> <a href='mailto:pixelvision2026@gmail.com' style='color:var(--emerald)'>pixelvision2026@gmail.com</a><br> <a href='tel:7577821554' style='color:var(--emerald)'>757-782-1554</a><br><br>Or if you'd prefer, book a free strategy call and we'll set up a time to talk. <a href='contact.html' style='color:var(--emerald)'>Contact Page</a>",
  qr: ['Book a Free Call', 'How does the process work?']
  },
 
