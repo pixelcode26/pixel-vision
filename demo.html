@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demo: instant replies for rental businesses | Pixel Vision</title>
+<meta name="description" content="Try the assistant Pixel Vision builds: it answers DMs, texts back missed calls and collects bookings in seconds, day or night.">
+<link rel="canonical" href="https://pixelvision.agency/demo.html">
+<meta property="og:title" content="Live demo: instant replies by Pixel Vision">
+<meta property="og:description" content="Text it like a customer would and watch it book.">
+<meta property="og:image" content="https://pixelvision.agency/og-image.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#0b0d0c;--line:rgba(255,255,255,.1);--text:#f3f3f4;--muted:#9a9aa2;--green:#3CB371;--deep:#0B2A1B;--gold:#D4AF37;--gold-metal:linear-gradient(135deg,#B8892A 0%,#E4C46A 45%,#C99B32 70%,#A97C22 100%);--bubble:#222624}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.top{border-bottom:1px solid var(--line);padding:14px 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.05rem 'Space Grotesk'}
+.brand img{width:30px;height:30px}
+.top nav a{font-size:.88rem;color:var(--muted);text-decoration:none;margin-left:18px}
+.top nav a:hover{color:var(--text)}
+.top nav a.cta{color:#000;background:var(--gold-metal);padding:8px 14px;border-radius:999px;font-weight:600}
+.hero{padding:52px 0 30px}
+.hero h1{font:700 clamp(2rem,5vw,3.4rem)/1.04 'Space Grotesk';letter-spacing:-.035em;max-width:16ch}
+.hero p{color:var(--muted);max-width:40em;margin-top:14px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start;padding-bottom:56px}
+.phone{background:#050505;border:1px solid #2b2b30;border-radius:36px;padding:14px;box-shadow:0 0 0 6px #0d0f0e,0 40px 80px -30px rgba(60,179,113,.35)}
+.ph-top{display:flex;align-items:center;gap:10px;padding:6px 8px 12px;border-bottom:1px solid var(--line)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--gold-metal);color:#000;display:grid;place-items:center;font:700 .78rem 'Space Grotesk'}
+.ph-top b{display:block;font-size:.92rem}.ph-top small{color:var(--green);font-size:.72rem}
+.chat{height:460px;overflow-y:auto;padding:14px 6px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.m{max-width:84%;padding:9px 12px;border-radius:18px;font-size:.88rem;line-height:1.42;animation:in .25s ease}
+.m.me{align-self:flex-end;background:linear-gradient(135deg,#2f9b5f,#1f7a49);border-bottom-right-radius:5px}
+.m.bot{align-self:flex-start;background:var(--bubble);border-bottom-left-radius:5px}
+.m.bot a{color:var(--gold)}
+.m small{display:block;color:var(--muted);font-size:.68rem;margin-top:4px}
+.cars{display:grid;gap:6px;margin-top:8px}
+.car{display:flex;justify-content:space-between;gap:10px;background:#161a18;border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:.82rem;cursor:pointer;color:var(--text);font-family:inherit;text-align:left}
+.car:hover{border-color:var(--gold)}.car span{color:var(--gold);white-space:nowrap}
+.typing{align-self:flex-start;background:var(--bubble);border-radius:18px;padding:11px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#888;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 4px 4px}
+.chip{background:none;border:1px solid #3a3d3b;color:var(--text);border-radius:999px;padding:6px 11px;font:500 .78rem Inter;cursor:pointer}
+.chip:hover{border-color:var(--green)}
+.inp{display:flex;gap:8px;padding:8px 4px 2px}
+.inp input{flex:1;background:#121413;border:1px solid #2e322f;border-radius:999px;padding:11px 14px;color:var(--text);font:inherit;font-size:.88rem}
+.inp input:focus{outline:none;border-color:var(--green)}
+.inp button{background:var(--green);border:0;color:#000;border-radius:999px;padding:0 16px;font:600 .85rem Inter;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.side h2{font:700 1.3rem 'Space Grotesk';letter-spacing:-.02em;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.card.green{background:linear-gradient(160deg,#0E3523 0%,var(--deep) 60%,#071a11 100%);border-color:rgba(60,179,113,.25)}
+.row{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.row:last-child{border-bottom:0}
+.row time{color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}
+.tag{font-size:.72rem;font-weight:600;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.t-g{background:rgba(60,179,113,.14);color:var(--green)}.t-y{background:rgba(212,175,55,.15);color:var(--gold)}.t-w{background:rgba(255,255,255,.1);color:#fff}
+.how{padding-left:18px;margin:0}.how li{margin-bottom:8px;color:#d6dbd8}
+.note{font-size:.8rem;color:var(--muted);margin-top:10px}
+.end{padding:8px 0 64px}
+.end .card{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.end p{color:var(--muted)}
+.btn{display:inline-block;text-decoration:none;color:#000;background:var(--gold-metal);padding:13px 20px;border-radius:999px;font-weight:600}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.84rem}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.phone{max-width:420px;width:100%;margin:0 auto}.top nav a:not(.cta){display:none}}
+@media(prefers-reduced-motion:reduce){.m{animation:none}.typing i{animation:none}.chat{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="logo.png" alt="">Pixel Vision</a>
+  <nav><a href="/services.html">Services</a><a href="/pricing.html">Pricing</a><a class="cta" href="/contact.html">Get this for your business</a></nav>
+</div></header>
+
+<section class="hero wrap">
+  <h1>Every customer gets an answer in seconds, even at 4 AM.</h1>
+  <p>This is the assistant we build for rental, limo and event businesses. Text it like a customer would: ask about a car, a price or a date. It answers, collects the booking details and sends the request to the owner.</p>
+</section>
+
+<main class="wrap grid">
+  <div class="phone" aria-label="Demo chat with a sample rental business">
+    <div class="ph-top"><span class="av">EX</span><div><b>Ellison Exotics</b><small>Replies instantly</small></div></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="inp" id="form"><input id="msg" placeholder="Message..." autocomplete="off" aria-label="Type a message"><button>Send</button></form>
+  </div>
+
+  <div class="side">
+    <div class="card">
+      <h2>What the owner sees</h2>
+      <div id="log">
+        <div class="row"><time>3:58 AM</time><span>New DM: "G Wagon this Saturday?"</span><span class="tag t-g">Answered in 3s</span></div>
+        <div class="row"><time>4:12 AM</time><span>Missed call from (305) 555-0172</span><span class="tag t-y">Texted back</span></div>
+        <div class="row"><time>4:13 AM</time><span>Booking request: Urus, Sat to Sun, deposit link sent</span><span class="tag t-w">Needs you</span></div>
+      </div>
+    </div>
+    <div class="card green">
+      <h2>How it works</h2>
+      <ul class="how">
+        <li>Answers Instagram, Facebook, WhatsApp and website messages with your real inventory, prices and rules.</li>
+        <li>Texts back every missed call so the customer doesn't call the next company.</li>
+        <li>Collects dates, name, phone and requirements, then sends you the request to approve.</li>
+        <li>Hands the chat to you the moment someone asks for a person.</li>
+      </ul>
+      <p class="note">Ellison Exotics is a sample business. Cars, prices and rules here are examples; your real ones go in before launch.</p>
+    </div>
+  </div>
+</main>
+
+<section class="end wrap">
+  <div class="card">
+    <div><h2 style="font:700 1.3rem 'Space Grotesk'">Want this answering for your business?</h2><p>We set it up with your inventory, prices and rules.</p></div>
+    <a class="btn" href="/contact.html">Talk to Pixel Vision</a>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">© 2026 Pixel Vision · <a href="/">pixelvision.agency</a> · <a href="https://instagram.com/pixelvision.agency2026">@pixelvision.agency2026</a></div></footer>
+
+<script>
+(function(){
+  var fleet=[{n:'Lamborghini Urus',p:1100},{n:'Mercedes G63 AMG',p:850},{n:'Rolls-Royce Cullinan',p:1500},{n:'Corvette C8',p:550},{n:'BMW M4 Convertible',p:450}];
+  var rules='Drivers must be 25+, with a valid license and full-coverage insurance. A security deposit is held on a card and released after return.';
+  var chat=document.getElementById('chat'),chips=document.getElementById('chips'),form=document.getElementById('form'),input=document.getElementById('msg');
+  var state={car:null,step:'start'};
+  function now(){return new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
+  function add(html,who){var m=document.createElement('div');m.className='m '+who;m.innerHTML=html;chat.appendChild(m);chat.scrollTop=chat.scrollHeight;}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function setChips(list){chips.innerHTML='';list.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.onclick=function(){send(t);};chips.appendChild(b);});}
+  function bot(html){var t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';chat.appendChild(t);chat.scrollTop=chat.scrollHeight;setTimeout(function(){t.remove();add(html+'<small>Ellison Exotics · '+now()+'</small>','bot');},900);}
+  function fleetHtml(){return '<div class="cars">'+fleet.map(function(c,i){return '<button type="button" class="car" data-i="'+i+'"><b>'+c.n+'</b><span>$'+c.p+'/day</span></button>';}).join('')+'</div>';}
+  chat.addEventListener('click',function(e){var b=e.target.closest('.car');if(b)send(fleet[+b.dataset.i].n);});
+  function findCar(t){t=t.toLowerCase();var keys=[['urus','lambo','lamborghini'],['g63','g wagon','gwagon','g-wagon','benz','mercedes'],['rolls','cullinan','royce'],['corvette','c8','vette'],['bmw','m4']];for(var i=0;i<keys.length;i++)for(var k=0;k<keys[i].length;k++)if(t.indexOf(keys[i][k])>-1)return fleet[i];return null;}
+  function reply(t){
+    var l=t.toLowerCase(),car=findCar(t);
+    if(/person|human|owner|talk to|call me/.test(l)){bot('Got it, I’m sending this to the owner now. He’ll message you here shortly.');setChips(['See the cars']);return;}
+    if(state.step==='dates'){state.step='name';bot('Locked in: <b>'+state.car.n+'</b>, '+esc(t)+'. What’s your name and the best number to reach you?');setChips(['Jay, 305-555-0144']);return;}
+    if(state.step==='name'){state.step='age';bot('Thanks! Last one: are you 25 or older with full-coverage insurance?');setChips(['Yes','No, I’m 23']);return;}
+    if(state.step==='age'){
+      if(/no|2[0-4]|under/.test(l)){state.step='start';bot('Sorry, we need drivers 25+. Want me to have the owner reach out about chauffeur options instead?');setChips(['Yes please','See the cars']);return;}
+      state.step='done';
+      bot('You’re all set. Your request for the <b>'+state.car.n+'</b> is sent to the owner. Secure it with the deposit link: <a href="#" onclick="return false">deposit link</a>. The owner confirms within the hour.');
+      var r=document.createElement('div');r.className='row';r.innerHTML='<time>'+now()+'</time><span>Booking request: '+state.car.n+', deposit link sent</span><span class="tag t-w">Needs you</span>';document.getElementById('log').prepend(r);
+      setChips(['What do I need at pickup?','Start over']);return;
+    }
+    if(car){state.car=car;state.step='dates';bot('The <b>'+car.n+'</b> is <b>$'+car.p+'/day</b>. '+rules+' What dates do you need it?');setChips(['This Saturday to Sunday','Dec 31 to Jan 2']);return;}
+    if(/start over/.test(l)){state={car:null,step:'start'};bot('No problem! Which car are you looking at?'+fleetHtml());setChips(['Cheapest option','Requirements?']);return;}
+    if(/price|how much|cost|rate|cars|available|fleet|see the|what do you have|cheap|options/.test(l)){
+      if(/cheap/.test(l)){state.car=fleet[4];state.step='dates';bot('The most affordable is the <b>BMW M4 Convertible</b> at <b>$450/day</b>. What dates do you need it?');setChips(['This Saturday to Sunday','Show all cars']);return;}
+      bot('Here’s what’s available this week. Tap one to book:'+fleetHtml());setChips(['Cheapest option','Requirements?','Talk to a person']);return;}
+    if(/require|age|need|license|insurance|deposit|pickup/.test(l)){bot(rules+' We also deliver to hotels and the airport.');setChips(['See the cars','Talk to a person']);return;}
+    if(/deliver|airport|hotel|where|location/.test(l)){bot('We deliver to hotels and the airport. Which car would you like?'+fleetHtml());return;}
+    if(/^(hi|hey|hello|yo|sup)\b/.test(l)){bot('Hey! Thanks for reaching out. Which car are you interested in?'+fleetHtml());setChips(['Prices?','Requirements?']);return;}
+    bot('Good question, I’ll pass that to the owner. In the meantime, here’s what’s available:'+fleetHtml());setChips(['Requirements?','Talk to a person']);
+  }
+  function send(t){t=t.trim();if(!t)return;add(esc(t),'me');input.value='';chips.innerHTML='';reply(t);}
+  form.addEventListener('submit',function(e){e.preventDefault();send(input.value);});
+  add('Hey, how much is the G Wagon for this weekend?','me');
+  reply('how much is the g wagon');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="gonzalo.png">
+<title>Gonzalo Gadea · your enquiries, answered while you're at a viewing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f221c;--bg2:#132a23;--card:#173129;--mint:#e9f4e2;--mint2:#d4e8c9;--ink:#0f221c;--text:#eef5ea;--muted:#a3b8ad;--line:rgba(233,244,226,.13);--accent:#cfe7bf;--gold:#d9b563}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}a{color:inherit}
+.serif{font-family:Fraunces,Georgia,serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.top{padding:18px 0;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.who{display:flex;align-items:center;gap:12px}
+.who img{width:42px;height:42px;border-radius:50%}
+.who b{font:700 1.05rem Fraunces,Georgia,serif;display:block}.who small{color:var(--muted);font-size:.8rem}
+.lang{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:var(--muted);font:600 .8rem Inter;padding:6px 12px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--mint);color:var(--ink)}
+.hero{padding:46px 0 24px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.hero h1{font:700 clamp(2rem,4.6vw,3.3rem)/1.06 Fraunces,Georgia,serif;letter-spacing:-.02em;max-width:19ch}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{color:var(--muted);max-width:40em;margin-top:14px;font-size:1.04rem}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 14px;font-size:.86rem}
+.status .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(217,181,99,.18)}
+.status button{background:var(--mint);border:0;color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .8rem Inter;cursor:pointer}
+.status button[aria-pressed="false"]{background:#25443a;color:var(--text)}
+.grid{display:grid;grid-template-columns:410px 1fr;gap:28px;align-items:start;padding-bottom:40px}
+.phone{background:#08130f;border:1px solid #284a3e;border-radius:36px;padding:14px;box-shadow:0 0 0 6px #0b1814,0 40px 80px -30px rgba(207,231,191,.25);position:sticky;top:16px}
+.tabs{display:flex;gap:6px;padding:2px 4px 10px}
+.tab{flex:1;background:#10201a;border:1px solid #284a3e;color:var(--muted);border-radius:12px;padding:8px 6px;font:600 .76rem Inter;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+.ph-top{display:flex;align-items:center;gap:10px;padding:6px 8px 12px;border-bottom:1px solid var(--line)}
+.ph-top img{width:38px;height:38px;border-radius:50%}
+.ph-top b{display:block;font-size:.92rem}.ph-top small{color:var(--accent);font-size:.72rem}
+.chat{height:450px;overflow-y:auto;padding:14px 6px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.m{max-width:86%;padding:9px 12px;border-radius:18px;font-size:.88rem;line-height:1.42;animation:in .25s ease}
+.m.me{align-self:flex-end;background:var(--mint);color:var(--ink);border-bottom-right-radius:5px}
+.m.bot{align-self:flex-start;background:#1d382f;border-bottom-left-radius:5px}
+.m.sys{align-self:center;background:none;color:var(--muted);font-size:.74rem;padding:2px 8px;text-align:center}
+.m small{display:block;color:var(--muted);font-size:.68rem;margin-top:4px}
+.homes{display:grid;gap:8px;margin-top:8px}
+.home{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:center;background:#132a23;border:1px solid var(--line);border-radius:12px;padding:6px;cursor:pointer;color:var(--text);font-family:inherit;text-align:left}
+.home:hover{border-color:var(--accent)}
+.home img{width:74px;height:58px;object-fit:cover;border-radius:8px}
+.home b{display:block;font-size:.82rem}.home span{font-size:.74rem;color:var(--accent)}
+.opts{display:grid;gap:6px;margin-top:8px}
+.opt{display:flex;justify-content:space-between;gap:10px;background:#132a23;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.82rem;cursor:pointer;color:var(--text);font-family:inherit;text-align:left}
+.opt:hover{border-color:var(--accent)}.opt span{color:var(--accent)}
+.typing{align-self:flex-start;background:#1d382f;border-radius:18px;padding:11px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9db;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 4px 4px}
+.chip{background:none;border:1px solid #35594c;color:var(--text);border-radius:999px;padding:6px 11px;font:500 .78rem Inter;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--accent)}
+.inp{display:flex;gap:8px;padding:8px 4px 2px}
+.inp input{flex:1;background:#10201a;border:1px solid #2b4a3f;border-radius:999px;padding:11px 14px;color:var(--text);font:inherit;font-size:.88rem}
+.inp input:focus{outline:none;border-color:var(--accent)}
+.inp button{background:var(--mint);border:0;color:var(--ink);border-radius:999px;padding:0 16px;font:600 .85rem Inter;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.side h2{font:700 1.25rem Fraunces,Georgia,serif;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.card.mint{background:var(--mint);color:var(--ink);border:0}
+.card.mint .note,.card.mint .st span{color:#3c5a4c}
+.lead{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.f{background:#132a23;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:62px}
+.f label{display:block;color:var(--muted);font-size:.7rem;margin-bottom:3px}
+.f b{font-size:.92rem;font-weight:600}
+.f.on{border-color:var(--accent);background:rgba(207,231,191,.08)}
+.f b:empty::after{content:attr(data-w);color:#5d7a6d;font-weight:400}
+.pipe{display:flex;gap:6px;margin:14px 0 4px}
+.pipe span{flex:1;text-align:center;font-size:.74rem;padding:7px 4px;border-radius:8px;background:#132a23;color:var(--muted);border:1px solid var(--line)}
+.pipe span.done{background:var(--mint);color:var(--ink);border-color:var(--mint);font-weight:600}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:.86rem;animation:in .3s ease}
+.row:last-child{border-bottom:0}
+.row time{color:var(--muted);font-size:.76rem;font-variant-numeric:tabular-nums}
+.tag{font-size:.7rem;font-weight:600;padding:3px 8px;border-radius:6px;white-space:nowrap;background:rgba(207,231,191,.14);color:var(--accent)}
+.tag.y{background:rgba(217,181,99,.16);color:var(--gold)}
+.empty{color:var(--muted);font-size:.86rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.st{background:rgba(15,34,28,.06);border-radius:12px;padding:12px;text-align:center}
+.st b{display:block;font:700 1.6rem Fraunces,Georgia,serif}
+.st span{font-size:.72rem}
+.note{font-size:.78rem;color:var(--muted);margin-top:10px}
+.after{padding:10px 0 40px}
+.after .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.after h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.12 Fraunces,Georgia,serif}
+.after p{color:var(--muted);margin-top:6px;max-width:42em}
+.btn{display:inline-block;text-decoration:none;color:var(--ink);background:var(--mint);padding:12px 20px;border-radius:999px;font:600 .92rem Inter;border:0;cursor:pointer}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;opacity:.35;transition:opacity .4s,border-color .4s,transform .4s}
+.step.lit{opacity:1;border-color:var(--accent);transform:translateY(-3px)}
+.step.gold.lit{border-color:var(--gold)}
+.step small{color:var(--accent);font-weight:600;font-size:.74rem}.step.gold small{color:var(--gold)}
+.step h3{font:700 1rem Fraunces,Georgia,serif;margin:6px 0}
+.step p{font-size:.82rem;color:#d3e2d8}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.phone{position:static;max-width:430px;width:100%;margin:0 auto}.tl{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.lead{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.m,.row{animation:none}.typing i{animation:none}.chat{scroll-behavior:auto}.step{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="who"><img src="gonzalo.png" alt=""><div><b>Gonzalo Gadea</b><small>Marbella Living &amp; Real Estate</small></div></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+</div></header>
+
+<section class="hero wrap">
+  <div>
+    <h1 data-t="h1"></h1>
+    <p data-t="intro"></p>
+    <div class="status" role="group"><span class="dot" id="sdot"></span><span id="stxt"></span><button type="button" id="sbtn" aria-pressed="true"></button></div>
+  </div>
+</section>
+
+<main class="wrap grid">
+  <div class="phone">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-src="ig">Instagram</button>
+      <button class="tab" role="tab" aria-selected="false" data-src="wa">WhatsApp</button>
+      <button class="tab" role="tab" aria-selected="false" data-src="call" data-t="tabCall"></button>
+    </div>
+    <div class="ph-top"><img src="gonzalo.png" alt=""><div><b>Gonzalo Gadea</b><small data-t="replies"></small></div></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="inp" id="form"><input id="msg" autocomplete="off" aria-label="Message"><button data-t="send"></button></form>
+  </div>
+
+  <div class="side">
+    <div class="card">
+      <h2 data-t="seeTitle"></h2>
+      <div class="lead">
+        <div class="f" data-k="name"><label data-t="fName"></label><b></b></div>
+        <div class="f" data-k="source"><label data-t="fSource"></label><b></b></div>
+        <div class="f" data-k="intent"><label data-t="fIntent"></label><b></b></div>
+        <div class="f" data-k="budget"><label data-t="fBudget"></label><b></b></div>
+        <div class="f" data-k="home"><label data-t="fHome"></label><b></b></div>
+        <div class="f" data-k="viewing"><label data-t="fViewing"></label><b></b></div>
+      </div>
+      <div class="pipe" id="pipe"><span data-t="p1"></span><span data-t="p2"></span><span data-t="p3"></span><span data-t="p4"></span></div>
+    </div>
+    <div class="card">
+      <h2 data-t="actTitle"></h2>
+      <div id="log"><p class="empty" data-t="actEmpty"></p></div>
+    </div>
+    <div class="card mint">
+      <h2 data-t="weekTitle"></h2>
+      <div class="stats">
+        <div class="st"><b id="s1">0</b><span data-t="s1"></span></div>
+        <div class="st"><b id="s2">-</b><span data-t="s2"></span></div>
+        <div class="st"><b id="s3">0</b><span data-t="s3"></span></div>
+        <div class="st"><b id="s4">0</b><span data-t="s4"></span></div>
+      </div>
+      <p class="note" data-t="note"></p>
+    </div>
+  </div>
+</main>
+
+<section class="after wrap">
+  <div class="head">
+    <div><h2 data-t="afterTitle"></h2><p data-t="afterText"></p></div>
+    <button class="btn" type="button" id="play" data-t="play"></button>
+  </div>
+  <div class="tl">
+    <div class="step"><small data-t="t1a"></small><h3 data-t="t1b"></h3><p data-t="t1c"></p></div>
+    <div class="step"><small data-t="t2a"></small><h3 data-t="t2b"></h3><p data-t="t2c"></p></div>
+    <div class="step"><small data-t="t3a"></small><h3 data-t="t3b"></h3><p data-t="t3c"></p></div>
+    <div class="step"><small data-t="t4a"></small><h3 data-t="t4b"></h3><p data-t="t4c"></p></div>
+    <div class="step gold"><small data-t="t5a"></small><h3 data-t="t5b"></h3><p data-t="t5c"></p></div>
+  </div>
+</section>
+
+<footer class="wrap foot"><span data-t="foot"></span><span>Built by <a href="https://pixelvision.agency">Pixel Vision</a></span></footer>
+
+<script>
+(function(){
+var T={
+en:{h1:'Gonzalo, your service is why clients refer you. <em>Now every enquiry gets it.</em>',
+ intro:'You told me most of your clients come from referrals, and that your service is the reason. This is how your Instagram, WhatsApp and missed calls could be answered the same way, in seconds, even while you’re showing a villa. Message it like a buyer would.',
+ away:'You: at a viewing in Nueva Andalucía',desk:'You: at your desk',bAway:'At a viewing',bDesk:'At my desk',
+ tabCall:'Missed call',replies:'Replies instantly',send:'Send',ph:'Message Gonzalo as a buyer...',
+ seeTitle:'What you see, live',fName:'Name',fSource:'Came from',fIntent:'Buying or renting',fBudget:'Budget',fHome:'Interested in',fViewing:'Viewing',waiting:'Waiting...',
+ p1:'New',p2:'Answered',p3:'Qualified',p4:'Viewing booked',actTitle:'Activity',actEmpty:'Send a message on the left. Everything that happens shows up here.',
+ weekTitle:'This week, handled for you',s1:'enquiries answered',s2:'first reply',s3:'viewings booked',s4:'referrals thanked',
+ note:'A demo built for Gonzalo. The homes are from your Instagram; buyers, times and numbers are examples. Your real listings, tone and calendar go in before launch.',
+ afterTitle:'After the keys, your service keeps going.',afterText:'Your referrals come from happy clients. This keeps in touch for you, so you’re the first name they give when a friend asks about Marbella.',play:'Play the next 12 months',
+ t1a:'Keys handed over',t1b:'Welcome to Marbella living',t1c:'"Welcome home! My favourite restaurants, schools and services nearby."',
+ t2a:'Month 3',t2b:'Check-in',t2c:'"How are you settling in? Anything you need?"',t3a:'Month 6',t3b:'Review',t3c:'A short message with your review link, sent when they’re happiest.',
+ t4a:'Month 12',t4b:'Referral ask',t4c:'"Happy one year in your home! Know anyone dreaming of Marbella?"',t5a:'Result',t5b:'New referral',t5c:'Their friend messages you, and it starts again.',
+ foot:'Prepared for Gonzalo Gadea · Marbella Living & Real Estate',
+ sys:'Demo chat · try anything a buyer would ask',missed:'Missed call from +44 7•• ••• 318',
+ c_ig:['Is the modern villa with the pool still available?','Do you have anything that isn’t on the portals?','I’d like to talk to Gonzalo'],
+ c_wa:['Hi, I’m James. Laura gave me your number, she said you found her home','Hola, busco villa en Marbella'],
+ c_call:['Yes, I saw one of your villas on Instagram','My friend Laura recommended you'],
+ hi:'Hi! Thanks for getting in touch. Gonzalo is with clients right now, so I’m helping in the meantime.',
+ avail:function(h){return 'Hi! Yes, <b>'+h+'</b> is still available. Beautiful choice.';},
+ refHi:function(n,r){return 'Hi'+(n?' '+n:'')+'! Any friend of '+r+'’s is a priority for Gonzalo. Thank you for reaching out.';},
+ offm:'Yes. Not every property is on the portals. Gonzalo has private, off-market homes he only shares directly. I’ll ask a couple of questions so he can send you the right ones.',
+ qIntent:'Are you looking to <b>buy or rent</b>?',cIntent:['Buy','Rent long term'],
+ qBudget:'Lovely. Roughly what budget are you working with?',cBudget:['€1M','€2M','€3M+'],cBudgetR:['€4,000/month','€8,000/month'],
+ qHome:'These are some of Gonzalo’s homes right now. Which catches your eye?',
+ qSlot:'Perfect. Gonzalo can show you around at any of these times:',slots:['Tomorrow 11:00','Tomorrow 17:00','Thursday 10:30'],book:'Book',
+ booked:function(s,n){return 'Booked for <b>'+s+'</b>. You’ll get the location and a reminder the day before. '+(n?'See you soon, '+n+'!':'See you soon!');},
+ talk:'Of course. I’ve told Gonzalo, he’ll call you personally as soon as he’s out of his viewing.',
+ callText:'Hi, sorry I missed your call! I’m with clients right now. Are you calling about a property? I can help you here straight away.',
+ done:'Done. Try another channel above, switch to ES, or play the next 12 months below.',again:'Start again',
+ a_reply:function(s,away){return 'Replied to a new '+s+(away?' while you were at a viewing':'');},a_answered:'Answered in ',
+ a_thanks:function(r){return 'Thank-you message queued to '+r+' for the referral';},a_ref:'Referral',
+ a_qual:function(i,b){return 'Lead qualified: '+i+', '+b;},a_qualTag:'Qualified',a_book:function(s){return 'Viewing booked: '+s+', added to your calendar';},a_bookTag:'Booked',
+ a_rem:'Reminder scheduled for the day before',a_remTag:'Follow-up',a_talk:'Buyer asked for you. Handed over with full notes',a_talkTag:'Needs you',
+ a_call:'Missed call texted back automatically',a_callTag:'Texted back',a_off:'Off-market interest flagged for you',a_offTag:'Private',
+ src:{ig:'Instagram DM',wa:'WhatsApp message',call:'missed call'},srcF:{ig:'Instagram',wa:'WhatsApp',call:'Missed call'},buy:'Buying',rent:'Renting',refF:function(r){return 'Referral ('+r+')';}},
+es:{h1:'Gonzalo, tu servicio es la razón por la que te recomiendan. <em>Ahora cada consulta lo recibe.</em>',
+ intro:'Me dijiste que la mayoría de tus clientes llegan por recomendación, gracias a tu servicio. Así se podrían responder tus mensajes de Instagram, WhatsApp y llamadas perdidas, en segundos, incluso mientras enseñas una villa. Escríbele como lo haría un comprador.',
+ away:'Tú: en una visita en Nueva Andalucía',desk:'Tú: en la oficina',bAway:'En una visita',bDesk:'En la oficina',
+ tabCall:'Llamada perdida',replies:'Responde al instante',send:'Enviar',ph:'Escribe a Gonzalo como comprador...',
+ seeTitle:'Lo que ves, en directo',fName:'Nombre',fSource:'Origen',fIntent:'Compra o alquiler',fBudget:'Presupuesto',fHome:'Interesado en',fViewing:'Visita',waiting:'Esperando...',
+ p1:'Nuevo',p2:'Respondido',p3:'Cualificado',p4:'Visita reservada',actTitle:'Actividad',actEmpty:'Envía un mensaje a la izquierda. Todo lo que pasa aparece aquí.',
+ weekTitle:'Esta semana, gestionado por ti',s1:'consultas respondidas',s2:'primera respuesta',s3:'visitas reservadas',s4:'recomendaciones agradecidas',
+ note:'Demo creada para Gonzalo. Las casas son de tu Instagram; compradores, horarios y cifras son ejemplos. Tus anuncios, tu tono y tu agenda reales se añaden antes del lanzamiento.',
+ afterTitle:'Después de las llaves, tu servicio continúa.',afterText:'Tus recomendaciones vienen de clientes felices. Esto mantiene el contacto por ti, para que seas el primer nombre que den cuando un amigo pregunte por Marbella.',play:'Ver los próximos 12 meses',
+ t1a:'Entrega de llaves',t1b:'Bienvenidos a Marbella',t1c:'"¡Bienvenidos a casa! Mis restaurantes, colegios y servicios favoritos cerca."',
+ t2a:'Mes 3',t2b:'Seguimiento',t2c:'"¿Qué tal os estáis adaptando? ¿Necesitáis algo?"',t3a:'Mes 6',t3b:'Reseña',t3c:'Un mensaje corto con tu enlace de reseñas, cuando están más contentos.',
+ t4a:'Mes 12',t4b:'Pedir recomendación',t4c:'"¡Un año en vuestra casa! ¿Conocéis a alguien que sueñe con Marbella?"',t5a:'Resultado',t5b:'Nueva recomendación',t5c:'Su amigo te escribe y todo empieza de nuevo.',
+ foot:'Preparado para Gonzalo Gadea · Marbella Living & Real Estate',
+ sys:'Chat de demo · pregunta lo que preguntaría un comprador',missed:'Llamada perdida de +44 7•• ••• 318',
+ c_ig:['¿Sigue disponible la villa moderna con piscina?','¿Tienes algo que no esté en los portales?','Quiero hablar con Gonzalo'],
+ c_wa:['Hola, soy James. Laura me dio tu número, dice que le encontraste su casa','Hi, looking for a villa in Marbella'],
+ c_call:['Sí, vi una de tus villas en Instagram','Mi amiga Laura te recomendó'],
+ hi:'¡Hola! Gracias por escribir. Gonzalo está con clientes ahora mismo, así que te ayudo mientras tanto.',
+ avail:function(h){return '¡Hola! Sí, <b>'+h+'</b> sigue disponible. Muy buena elección.';},
+ refHi:function(n,r){return '¡Hola'+(n?' '+n:'')+'! Cualquier amigo de '+r+' es prioridad para Gonzalo. Gracias por escribir.';},
+ offm:'Sí. No todas las propiedades están en los portales. Gonzalo tiene casas privadas, fuera de mercado, que solo comparte directamente. Te hago un par de preguntas para que te envíe las adecuadas.',
+ qIntent:'¿Buscas <b>comprar o alquilar</b>?',cIntent:['Comprar','Alquiler largo plazo'],
+ qBudget:'Perfecto. ¿Con qué presupuesto aproximado trabajas?',cBudget:['1M €','2M €','3M €+'],cBudgetR:['4.000 €/mes','8.000 €/mes'],
+ qHome:'Estas son algunas casas de Gonzalo ahora mismo. ¿Cuál te gusta?',
+ qSlot:'Perfecto. Gonzalo te la puede enseñar en cualquiera de estos horarios:',slots:['Mañana 11:00','Mañana 17:00','Jueves 10:30'],book:'Reservar',
+ booked:function(s,n){return 'Reservado para <b>'+s+'</b>. Te llegará la ubicación y un recordatorio el día antes. '+(n?'¡Hasta pronto, '+n+'!':'¡Hasta pronto!');},
+ talk:'Claro. Ya se lo he dicho a Gonzalo, te llamará personalmente en cuanto salga de su visita.',
+ callText:'¡Hola, perdona que no pude contestar! Estoy con clientes. ¿Llamabas por una propiedad? Te ayudo aquí ahora mismo.',
+ done:'Listo. Prueba otro canal arriba, cambia a EN, o mira los próximos 12 meses abajo.',again:'Empezar de nuevo',
+ a_reply:function(s,away){return 'Respondido a un nuevo '+s+(away?' mientras estabas en una visita':'');},a_answered:'Respondido en ',
+ a_thanks:function(r){return 'Mensaje de agradecimiento a '+r+' por la recomendación';},a_ref:'Recomendación',
+ a_qual:function(i,b){return 'Cliente cualificado: '+i+', '+b;},a_qualTag:'Cualificado',a_book:function(s){return 'Visita reservada: '+s+', añadida a tu agenda';},a_bookTag:'Reservada',
+ a_rem:'Recordatorio programado para el día antes',a_remTag:'Seguimiento',a_talk:'El comprador pidió hablar contigo. Pasado con todas las notas',a_talkTag:'Te necesita',
+ a_call:'Llamada perdida respondida por mensaje automáticamente',a_callTag:'Respondida',a_off:'Interés en propiedades fuera de mercado',a_offTag:'Privado',
+ src:{ig:'DM de Instagram',wa:'mensaje de WhatsApp',call:'llamada perdida'},srcF:{ig:'Instagram',wa:'WhatsApp',call:'Llamada perdida'},buy:'Compra',rent:'Alquiler',refF:function(r){return 'Recomendación ('+r+')';}}
+};
+var HOMES=[{img:'villa-modern.jpg',en:'the contemporary villa with infinity pool',es:'la villa contemporánea con piscina infinita',k:['modern','moderna','contemporary','contemporánea','infinity','infinita']},
+ {img:'villa-med.jpg',en:'the white Mediterranean villa',es:'la villa mediterránea blanca',k:['mediterranean','mediterránea','white','blanca']},
+ {img:'villa-aerial.jpg',en:'the villa with garden and private pool',es:'la villa con jardín y piscina privada',k:['garden','jardín','jardin','private','privada']}];
+var L='en',t=function(k){return T[L][k];};
+var chat=document.getElementById('chat'),chips=document.getElementById('chips'),form=document.getElementById('form'),input=document.getElementById('msg'),log=document.getElementById('log');
+var S={src:'ig',step:'start',lead:{},first:null,replied:false,ref:null,st:{ans:0,view:0,ref:0,fr:null}},away=true;
+function now(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function add(h,w){var m=document.createElement('div');m.className='m '+w;m.innerHTML=h;chat.appendChild(m);chat.scrollTop=chat.scrollHeight;}
+function setChips(l){chips.innerHTML='';(l||[]).forEach(function(x){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x;b.onclick=function(){send(x);};chips.appendChild(b);});}
+function act(x,tag,y){if(log.querySelector('.empty'))log.innerHTML='';var r=document.createElement('div');r.className='row';r.innerHTML='<time>'+now()+'</time><span>'+x+'</span><span class="tag'+(y?' y':'')+'">'+tag+'</span>';log.insertBefore(r,log.firstChild);}
+function field(k,v){var f=document.querySelector('.f[data-k="'+k+'"]');f.querySelector('b').textContent=v;f.classList.add('on');S.lead[k]=v;}
+function stage(n){document.querySelectorAll('#pipe span').forEach(function(s,i){s.classList.toggle('done',i<n);});}
+function stats(){s1.textContent=S.st.ans;s2.textContent=S.st.fr==null?'-':S.st.fr+'s';s3.textContent=S.st.view;s4.textContent=S.st.ref;}
+var s1=document.getElementById('s1'),s2=document.getElementById('s2'),s3=document.getElementById('s3'),s4=document.getElementById('s4');
+function bot(h,d,after){var ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);chat.scrollTop=chat.scrollHeight;
+ setTimeout(function(){ty.remove();add(h+'<small>'+(L=='en'?'Auto-reply':'Respuesta automática')+' · '+now()+'</small>','bot');
+  if(!S.replied){S.replied=true;var sec=Math.max(1,Math.round((Date.now()-S.first)/1000));S.st.fr=sec;S.st.ans++;stats();stage(1);act(t('a_reply')(t('src')[S.src],away),t('a_answered')+sec+'s');}
+  if(after)after();},d||1000);}
+function homesHtml(){return '<div class="homes">'+HOMES.map(function(h,i){return '<button type="button" class="home" data-h="'+i+'"><img src="'+h.img+'" alt=""><div><b>'+h[L].charAt(0).toUpperCase()+h[L].slice(1)+'</b><span>'+(L=='en'?'Price on request':'Precio a consultar')+'</span></div></button>';}).join('')+'</div>';}
+function slotHtml(){return '<div class="opts">'+t('slots').map(function(s,i){return '<button type="button" class="opt" data-s="'+i+'"><b>'+s+'</b><span>'+t('book')+'</span></button>';}).join('')+'</div>';}
+chat.addEventListener('click',function(e){var b=e.target.closest('.home,.opt');if(!b)return;if(b.dataset.h!=null)send(HOMES[+b.dataset.h][L]);else send(t('slots')[+b.dataset.s]);});
+function money(x){var m=x.replace(/[.,](?=\d{3})/g,'').match(/(\d+(?:[.,]\d+)?)\s*(k|m|million|millones|mil)?/i);if(!m)return null;var v=parseFloat(m[1].replace(',','.')),u=(m[2]||'').toLowerCase();if(u=='k'||u=='mil')v*=1e3;if(u=='m'||u=='million'||u=='millones')v*=1e6;if(v<100)return null;return '€'+Math.round(v).toLocaleString('en-GB')+(/month|mes/i.test(x)?'/'+(L=='en'?'month':'mes'):'');}
+function home(x){x=x.toLowerCase();for(var i=0;i<HOMES.length;i++){if(x.indexOf(HOMES[i].en)>-1||x.indexOf(HOMES[i].es)>-1)return HOMES[i];for(var k=0;k<HOMES[i].k.length;k++)if(x.indexOf(HOMES[i].k[k])>-1)return HOMES[i];}if(/villa/.test(x))return null;return null;}
+function nameFrom(x){var m=x.match(/(?:i'?m|i am|my name is|this is|soy|me llamo)\s+([A-ZÁÉÍÓÚ][a-záéíóúñ]+)/i);return m?m[1]:null;}
+function next(){
+ if(!S.lead.intent){S.step='intent';bot(t('qIntent'));setChips(t('cIntent'));return;}
+ if(!S.lead.budget){S.step='budget';bot(t('qBudget'));setChips(S.lead.intent==t('rent')?t('cBudgetR'):t('cBudget'));return;}
+ if(!S.lead.home){S.step='home';bot(t('qHome')+homesHtml());setChips([]);return;}
+ S.step='slot';stage(3);bot(t('qSlot')+slotHtml());setChips([]);}
+function reply(raw){var x=raw.toLowerCase(),nm=nameFrom(raw);if(nm&&!S.lead.name)field('name',nm);
+ if(/talk to|speak|hablar|llamar|call me|gonzalo/.test(x)&&!/gave|refer|recom/.test(x)){bot(t('talk'),1000,function(){act(t('a_talk'),t('a_talkTag'),1);});setChips([]);return;}
+ if(/portal|off.?market|private|privad|fuera de mercado/.test(x)){if(!S.lead.source)field('source',t('srcF')[S.src]);bot(t('offm'),1100,function(){act(t('a_off'),t('a_offTag'),1);next();});S.step='q';return;}
+ if(/refer|gave me your|recommend|recomend|me dio tu|friend|amig/.test(x)&&!S.ref){var r=raw.match(/([A-Z][a-z]+)\s+(?:gave|referred|recommended|sent|told|me dio|te recomend)/);S.ref=r?r[1]:(raw.match(/Laura/)?'Laura':(L=='en'?'a friend':'un amigo'));
+   field('source',t('refF')(S.ref));bot(t('refHi')(S.lead.name?esc(S.lead.name):'',esc(S.ref)),1100,function(){S.st.ref++;stats();act(t('a_thanks')(esc(S.ref)),t('a_ref'),1);next();});S.step='q';return;}
+ if(S.step=='start'){if(!S.lead.source)field('source',t('srcF')[S.src]);var h=home(x);if(h){field('home',h[L]);bot(t('avail')(h[L]),1000,next);}else bot(t('hi'),1000,next);S.step='q';return;}
+ if(S.step=='intent'){field('intent',/rent|alquil/.test(x)?t('rent'):t('buy'));var m=money(raw);if(m)field('budget',m);next();return;}
+ if(S.step=='budget'){var m2=money(raw);field('budget',m2||raw);stage(2);act(t('a_qual')(S.lead.intent||'',S.lead.budget),t('a_qualTag'));next();return;}
+ if(S.step=='home'){var h2=home(x);field('home',h2?h2[L]:raw);next();return;}
+ if(S.step=='slot'){var sl=t('slots'),i=sl.findIndex(function(s){return x.indexOf(s.toLowerCase())>-1;});if(i<0)i=0;field('viewing',sl[i]);stage(4);S.st.view++;stats();
+   bot(t('booked')(sl[i],S.lead.name?esc(S.lead.name):''),1000,function(){act(t('a_book')(sl[i]),t('a_bookTag'));act(t('a_rem'),t('a_remTag'));add(t('done'),'sys');setChips([t('again')]);});S.step='done';return;}
+ next();}
+function send(x){x=(x||'').trim();if(!x)return;if(x==t('again')){reset();return;}if(!S.first)S.first=Date.now();add(esc(x),'me');input.value='';setChips([]);setTimeout(function(){reply(x);},250);}
+form.addEventListener('submit',function(e){e.preventDefault();send(input.value);});
+function opening(){if(S.src=='call'){add(t('missed')+' · '+now(),'sys');S.first=Date.now();field('source',t('srcF').call);bot(t('callText'),1200,function(){act(t('a_call'),t('a_callTag'),1);});setChips(t('c_call'));return;}setChips(t(S.src=='wa'?'c_wa':'c_ig'));}
+function reset(){chat.innerHTML='';S.step='start';S.lead={};S.first=null;S.replied=false;S.ref=null;
+ document.querySelectorAll('.f').forEach(function(f){f.classList.remove('on');var b=f.querySelector('b');b.textContent='';b.setAttribute('data-w',t('waiting'));});stage(0);add(t('sys'),'sys');opening();}
+function applyLang(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(function(el){var v=t(el.dataset.t);if(typeof v=='string')el.innerHTML=v;});
+ input.placeholder=t('ph');document.getElementById('stxt').textContent=away?t('away'):t('desk');document.getElementById('sbtn').textContent=away?t('bAway'):t('bDesk');
+ document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l==L);});}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){L=b.dataset.l;log.innerHTML='<p class="empty"></p>';applyLang();log.querySelector('.empty').textContent=t('actEmpty');reset();};});
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tab').forEach(function(z){z.setAttribute('aria-selected',z===b);});S.src=b.dataset.src;reset();};});
+document.getElementById('sbtn').onclick=function(){away=!away;this.setAttribute('aria-pressed',away);applyLang();document.getElementById('sdot').style.background=away?'var(--gold)':'var(--accent)';};
+document.getElementById('play').onclick=function(){var st=document.querySelectorAll('.step'),rd=window.matchMedia('(prefers-reduced-motion: reduce)').matches;st.forEach(function(s){s.classList.remove('lit');});st.forEach(function(s,i){setTimeout(function(){s.classList.add('lit');},rd?0:i*700);});};
+applyLang();reset();
+})();
+</script>
+</body>
+</html>

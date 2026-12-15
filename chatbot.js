@@ -14,14 +14,14 @@
  // WHAT IS PIXEL VISION 
  {
  keys: ['what is pixel vision', 'who are you', 'about you', 'about pixel vision', 'tell me about', 'what do you do', 'what does pixel vision do'],
- answer: "Pixel Vision is a full-service AI agency. We build complete AI-powered client acquisition systems, premium websites, automated outreach agents, email automation, and ongoing monthly optimization, custom-built for professional service firms.",
+ answer: "Pixel Vision is a full-service AI agency. We build complete AI-powered client acquisition systems, premium websites, automated outreach agents, email automation, social media management and ads, and ongoing monthly optimization, custom-built for professional service firms.",
  qr: ['What do you build?', 'Who do you work with?', 'How much does it cost?']
  },
 
  // SERVICES OVERVIEW 
  {
  keys: ['service', 'offer', 'what do you build', 'what you build', 'what can you do', 'build', 'make', 'create', 'provide', 'package', 'solution', 'product'],
- answer: "We build four interconnected AI systems:<br><br> <strong>Premium AI Website</strong>, custom-built, never a template<br> <strong>AI Client Acquisition Agent</strong>, finds and reaches out to prospects automatically<br> <strong>Email Outreach Automation</strong>, personalized sequences at scale<br> <strong>Monthly Management</strong>, reporting, optimization, and ongoing improvement<br><br>Together they form one end-to-end system that finds clients while you focus on closing. <a href='services.html' style='color:var(--emerald)'>See All Services</a>",
+ answer: "We build five interconnected AI systems:<br><br> <strong>Premium AI Website</strong>, custom-built, never a template<br> <strong>AI Client Acquisition Agent</strong>, finds and reaches out to prospects automatically<br> <strong>Email Outreach Automation</strong>, personalized sequences at scale<br> <strong>Social Media Management &amp; Ads</strong>, content, posting, and paid ads on Instagram, TikTok, and Facebook<br> <strong>Monthly Management</strong>, reporting, optimization, and ongoing improvement<br><br>Together they form one end-to-end system that finds clients while you focus on closing. <a href='services.html' style='color:var(--emerald)'>See All Services</a>",
  qr: ['Tell me about the website', 'Tell me about the AI agent', 'How much does it cost?', 'Book a Free Call']
  },
 
@@ -196,7 +196,7 @@
  // CONTACT 
  {
  keys: ['contact', 'reach', 'talk', 'speak', 'phone', 'number', 'email address', 'get in touch', 'message'],
- answer: "You can reach us directly:<br><br> <a href='mailto:inquiries@pixelvision.agency' style='color:var(--emerald)'>inquiries@pixelvision.agency</a><br> <a href='tel:7577821554' style='color:var(--emerald)'>757-782-1554</a><br><br>Or if you'd prefer, book a free strategy call and we'll set up a time to talk. <a href='contact.html' style='color:var(--emerald)'>Contact Page</a>",
+ answer: "You can reach us directly:<br><br> <a href='mailto:pixelvision2026@gmail.com' style='color:var(--emerald)'>pixelvision2026@gmail.com</a><br> <a href='tel:7577821554' style='color:var(--emerald)'>757-782-1554</a><br><br>Or if you'd prefer, book a free strategy call and we'll set up a time to talk. <a href='contact.html' style='color:var(--emerald)'>Contact Page</a>",
  qr: ['Book a Free Call', 'How does the process work?']
  },
 
@@ -252,7 +252,7 @@
  // SOCIAL MEDIA 
  {
  keys: ['social media', 'instagram', 'linkedin', 'facebook', 'twitter', 'tiktok', 'content', 'posting', 'social'],
- answer: "We focus on direct client acquisition through your website and AI outreach, not social media content creation. That said, your website and AI system are the foundation that makes everything else (including social) more effective. We also build LinkedIn outreach sequences for B2B clients, which is part of our AI acquisition agent.",
+ answer: "Yes, we handle social media. We manage your Instagram, TikTok, and Facebook so you stay visible without posting anything yourself:<br><br> Short-form video, graphics, and captions made for you<br> A consistent posting calendar, scheduled automatically<br> Paid ad campaigns on Meta and TikTok, targeted to your service area<br> Comments and DMs routed into your lead pipeline<br> Monthly reporting on reach, followers, and leads<br><br>It plugs into the rest of your system, so social attention turns into booked clients. <a href='services.html#social' style='color:var(--emerald)'>Learn More</a>",
  qr: ['Tell me about the AI agent', 'What do you build?', 'Book a Free Call']
  },
 
@@ -280,6 +280,7 @@
  'Is there a contract?',
  'What do I need to provide?',
  'Tell me about email automation',
+ 'Do you do social media?',
  'What about monthly management?',
  'What about SEO?',
  'Do I need technical knowledge?',

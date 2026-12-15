@@ -1748,3 +1748,85 @@ body::before { display: none !important; }
 
 
 /* AOS animations enabled — mobile only keeps sections visible for performance */
+
+   POLISH PASS (Dec 2026): same colors and fonts, cleaner finish
+   ══════════════════════════════════════════════════════ */
+
+/* Headings break evenly instead of leaving one word alone */
+h1, h2, h3, .section-title { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Sections that were missing spacing (caused the stat strip overlap) */
+.pv-section { padding: 120px 0; position: relative; }
+.pv-section__header { max-width: 760px; margin-bottom: 48px; }
+.pv-section__h2 {
+  font-family: var(--font-main);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--white, #fff);
+  margin: 14px 0 0;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--emerald);
+}
+
+/* Who we serve: tidy chips instead of run-on text */
+.industries-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.industry-tag {
+  display: inline-flex; align-items: center;
+  padding: 12px 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.02);
+  color: rgba(255,255,255,0.85);
+  font-size: 0.95rem; font-weight: 500;
+  text-decoration: none;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.industry-tag:hover { border-color: rgba(60,179,113,0.55); color: #fff; background: rgba(60,179,113,0.06); }
+.industries-sub { margin-top: 32px; color: rgba(255,255,255,0.55); font-size: 1rem; }
+.pv-link { color: var(--emerald); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(60,179,113,0.4); }
+.pv-link:hover { border-bottom-color: var(--emerald); }
+
+/* Stat strip: calmer, no glow, clear separation from the next section */
+.stats-bar { padding: 64px 0 !important; position: relative; z-index: 1; }
+.stat-number { text-shadow: none !important; font-size: clamp(2rem, 3.6vw, 2.8rem) !important; }
+
+/* Steps: equal-height cards in one even row */
+.steps-grid { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: stretch !important; }
+.steps-grid .step-card { height: 100%; margin: 0 !important; }
+.step-connector { display: none !important; }
+
+/* Industries: 3 even columns, no empty gap at the end */
+.niches-grid { grid-template-columns: repeat(3, 1fr) !important; }
+
+/* One consistent card finish across the site */
+.service-card, .niche-card, .price-card, .step-card {
+  border-radius: 18px !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  transition: border-color .25s ease, transform .25s ease !important;
+}
+.service-card:hover, .niche-card:hover, .price-card:hover, .step-card:hover {
+  border-color: rgba(60,179,113,0.35) !important;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .niches-grid { grid-template-columns: 1fr 1fr !important; }
+  .pv-section { padding: 88px 0; }
+}
+@media (max-width: 600px) {
+  .steps-grid { grid-template-columns: 1fr; }
+  .pv-section { padding: 72px 0; }
+  .industry-tag { padding: 10px 16px; font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card:hover, .niche-card:hover, .price-card:hover, .step-card:hover { transform: none; }
+}
