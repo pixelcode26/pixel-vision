@@ -1773,8 +1773,8 @@ body::before { display: none !important; }
   }
 }
 
-/* ── Mobile AOS fix: prevent blank sections on small screens ── */
-@media (max-width: 768px) {
+/* ── Mobile AOS: only skip animations on very small screens ── */
+@media (max-width: 400px) {
   [data-aos] {
     opacity: 1 !important;
     transform: none !important;

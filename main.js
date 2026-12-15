@@ -28,20 +28,31 @@ if (navToggle && navLinks) {
   });
 }
 
+// ── Scroll reveal for all cards and sections ─────
+(function initScrollReveal() {
+  if (!('IntersectionObserver' in window)) return;
+  const revealEls = document.querySelectorAll('.service-card, .niche-card, .step-card, .price-card, .faq-item, .contact-info-card');
+  revealEls.forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(32px)';
+    el.style.transition = `opacity 0.65s ease ${(i % 4) * 90}ms, transform 0.65s ease ${(i % 4) * 90}ms`;
+  });
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'none';
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+})();
+
 // ── AOS: IntersectionObserver scroll-reveal ──────
 (function initAOS() {
   if (!('IntersectionObserver' in window)) {
     // Fallback: show everything immediately
-    document.querySelectorAll('[data-aos], .animate-fade-up').forEach(el => {
-      el.classList.add('aos-animate', 'visible');
-    });
-    return;
-  }
-
-  const isMobile = window.matchMedia('(max-width: 768px)').matches;
-
-  // On mobile, skip animations — CSS already overrides them
-  if (isMobile) {
     document.querySelectorAll('[data-aos], .animate-fade-up').forEach(el => {
       el.classList.add('aos-animate', 'visible');
     });
