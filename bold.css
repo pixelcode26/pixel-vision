@@ -322,3 +322,90 @@ html, body { overflow-x: clip; }
 .band.block-green .band-lead::first-line { color: var(--emerald); }
 .svc.block-green .svc-desc { color: #b9c9bf; }
 .svc.block-gold .svc-desc { color: var(--muted); }
+
+/* ══════════ MOTION & EFFECTS ══════════ */
+
+/* Body: visible ambient gradient */
+body {
+  background:
+    radial-gradient(ellipse 110% 55% at 8% 0%, rgba(60,179,113,0.11) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 50% at 92% 100%, rgba(212,175,55,0.09) 0%, transparent 55%),
+    #000;
+  background-attachment: fixed;
+}
+
+/* Film grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.055;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* More breathing room (desktop) */
+@media (min-width: 761px) {
+  .hero { padding: 100px 0 120px; }
+  .band { padding: 128px 0; }
+  .included, .process, .serve { padding: 128px 0; }
+  .calc { padding: 128px 0; }
+  .cta { padding: 128px 0; }
+}
+
+/* Rotating word smooth swap */
+.rot { transition: opacity 0.18s ease, transform 0.18s ease; }
+
+/* Calc num pop animation */
+@keyframes pvNumPop { 0% { transform: scale(1.07); } 100% { transform: scale(1); } }
+.calc-num.pv-pop { animation: pvNumPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance */
+  @keyframes pvHeroIn {
+    from { opacity: 0; transform: translateY(36px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .hero-copy > * {
+    opacity: 0;
+    animation: pvHeroIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-copy > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-copy > *:nth-child(2) { animation-delay: 0.18s; }
+  .hero-copy > *:nth-child(3) { animation-delay: 0.30s; }
+  .hero-copy > *:nth-child(4) { animation-delay: 0.42s; }
+
+  .phone-stage {
+    opacity: 0;
+    animation: pvHeroIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+  }
+
+  /* Scroll reveal initial state */
+  .feature,
+  .steps li {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .serve .chips a {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  /* Scroll reveal visible state */
+  .feature.pv-show,
+  .steps li.pv-show {
+    opacity: 1;
+    transform: none;
+  }
+  .serve .chips a.pv-show {
+    opacity: 1;
+    transform: none;
+  }
+}
