@@ -95,14 +95,15 @@ if (navToggle && navLinks) {
     tick();
   }
   function cycle() {
+    const holdTime = idx === 0 ? 3600 : 3000; // extra stall on first word
     setTimeout(() => {
       erase(() => {
         idx = (idx + 1) % words.length;
         setTimeout(() => type(words[idx], cycle), 300);
       });
-    }, 2600);
+    }, holdTime);
   }
-  type(words[0], cycle);
+  setTimeout(() => type(words[0], cycle), 600); // initial stall before first type
 })();
 
 // ── SMOOTH SCROLL ────────────────────────────────
@@ -137,6 +138,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       const val = from + (to - from) * easeOut(t);
       el.textContent = prefix + (isInt ? Math.round(val) : val.toFixed(1)) + suffix;
       if (t < 1) requestAnimationFrame(tick);
+      else el.classList.add('counted');
     }
     requestAnimationFrame(tick);
   }
@@ -193,30 +195,43 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   update();
 })();
 
-// ── 2. HERO MOUSE PARALLAX ───────────────────────
+// ── 2. HERO 3D PARALLAX ──────────────────────────
 (function heroParallax() {
-  const hero = document.querySelector('.hero');
-  const content = document.querySelector('.hero-content');
-  if (!hero || !content) return;
-  let tx = 0, ty = 0, cx = 0, cy = 0;
-  let raf;
+  const heroSection = document.querySelector('.hero');
+  if (!heroSection) return;
+  if (window.matchMedia('(hover: none)').matches) return;
+
+  const parallaxLayers = [
+    { el: document.querySelector('.hero-headline'), depth: 0.012 },
+    { el: document.querySelector('.hero-sub'),      depth: 0.008 },
+    { el: document.querySelector('.hero-actions'),  depth: 0.006 },
+    { el: document.querySelector('.hero-diagram'),  depth: 0.018 },
+  ].filter(l => l.el);
+
+  let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+  let rafId = null;
   function lerp(a, b, t) { return a + (b - a) * t; }
-  function tick() {
-    cx = lerp(cx, tx, 0.07);
-    cy = lerp(cy, ty, 0.07);
-    content.style.transform = `translate(${cx}px, ${cy}px)`;
-    raf = requestAnimationFrame(tick);
+
+  function updateParallax() {
+    currentX = lerp(currentX, targetX, 0.06);
+    currentY = lerp(currentY, targetY, 0.06);
+    parallaxLayers.forEach(({ el, depth }) => {
+      const moveX = currentX * depth * 100;
+      const moveY = currentY * depth * 100;
+      el.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+    });
+    rafId = requestAnimationFrame(updateParallax);
   }
-  hero.addEventListener('mousemove', e => {
-    const r = hero.getBoundingClientRect();
-    const nx = (e.clientX - r.left) / r.width  - 0.5;  // -0.5 to 0.5
-    const ny = (e.clientY - r.top)  / r.height - 0.5;
-    tx = -nx * 24;   // max ±12px
-    ty = -ny * 16;   // max ±8px
-    if (!raf) raf = requestAnimationFrame(tick);
+
+  document.addEventListener('mousemove', (e) => {
+    if (window.innerWidth < 768) return;
+    targetX = (e.clientX / window.innerWidth  - 0.5) * 2;
+    targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+    if (!rafId) rafId = requestAnimationFrame(updateParallax);
   });
-  hero.addEventListener('mouseleave', () => {
-    tx = 0; ty = 0;
+
+  document.addEventListener('mouseleave', () => {
+    targetX = 0; targetY = 0;
   });
 })();
 
@@ -297,4 +312,29 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   bar.querySelectorAll('.stat-number').forEach(el => {
     el.dataset.originalText = el.dataset.originalText || el.textContent;
   });
+})();
+
+// ── STAGGERED GRID ENTRANCES ─────────────────────
+(function staggerGrids() {
+  const staggerTargets = document.querySelectorAll('.services-grid, .niche-grid, .pricing-grid, .steps-grid, .process-grid');
+  if (!staggerTargets.length) return;
+
+  const staggerObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting || entry.target.dataset.staggered) return;
+      entry.target.dataset.staggered = 'true';
+      const children = Array.from(entry.target.children);
+      children.forEach((child, i) => {
+        child.style.opacity = '0';
+        child.style.transform = 'translateY(32px)';
+        child.style.transition = `opacity 0.6s ease ${i * 90}ms, transform 0.6s ease ${i * 90}ms`;
+        setTimeout(() => {
+          child.style.opacity = '';
+          child.style.transform = '';
+        }, 50 + i * 90);
+      });
+    });
+  }, { threshold: 0.1 });
+
+  staggerTargets.forEach(el => staggerObserver.observe(el));
 })();
