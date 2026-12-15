@@ -1846,7 +1846,8 @@ p { text-wrap: pretty; }
 .service-card, .niche-card, .price-card, .step-card {
   border-radius: 18px !important;
   border: 1px solid rgba(255,255,255,0.08) !important;
-  transition: border-color .25s ease, transform .25s ease !important;
+  /* NOTE: no transition !important here — JS sets inline transitions including opacity */
+  transition: border-color .25s ease, transform .25s ease, opacity 0.65s ease;
 }
 .service-card:hover, .niche-card:hover, .price-card:hover, .step-card:hover {
   border-color: rgba(60,179,113,0.35) !important;
@@ -1924,4 +1925,48 @@ p { line-height: 1.85 !important; }
   .service-card, .niche-card, .price-card, .step-card, .faq-item {
     padding: 40px 32px !important;
   }
+}
+
+/* ═══════════ AOS SCROLL ANIMATION STATES ═══════════ */
+[data-aos] {
+  opacity: 0;
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+[data-aos="fade-up"]    { transform: translateY(40px); }
+[data-aos="fade-down"]  { transform: translateY(-40px); }
+[data-aos="fade-left"]  { transform: translateX(40px); }
+[data-aos="fade-right"] { transform: translateX(-40px); }
+[data-aos="fade-in"],
+[data-aos="fade"]       { transform: none; }
+
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero entrance animations */
+@keyframes heroSlideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-headline {
+  animation: heroSlideUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-sub {
+  animation: heroSlideUp 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+.hero-cta {
+  animation: heroSlideUp 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+/* animate-fade-up class used on page heroes */
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.animate-fade-up.visible,
+.animate-fade-up.aos-animate {
+  opacity: 1;
+  transform: none;
 }
