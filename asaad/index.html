@@ -4,225 +4,247 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Asaad · Instagram leads, answered in seconds · Pixel Vision demo</title>
+<title>Asaad Estates · Instagram enquiries, answered in seconds</title>
+<meta name="claude:search" content="Interactive demo of an Instagram enquiry system for a Dubai and Abu Dhabi luxury real estate advisor. Visitors comment on sample listings, watch an instant auto-reply, answer qualifying questions in a simulated DM and see the enquiry land in a private-client lead sheet with an automatic follow-up. Black and gold design with sample data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0f0e;--bg2:#111816;--card:#141d1a;--line:rgba(255,255,255,.09);--text:#eef3f1;--muted:#93a39d;--green:#00C896;--green2:#0a6b52;--bubble:#262a30;--out1:#7a3cff;--out2:#5b4bff;--hot:#ff6b5e;--warm:#f2b441;--fu:#6ea8ff}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button,input{font:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.top{border-bottom:1px solid var(--line);padding:16px 0}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600}
-.brand .pv{width:30px;height:30px;border-radius:9px;background:var(--green);color:#03251b;display:grid;place-items:center;font-weight:800;font-size:13px}
-.badge{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
-.hero{padding:40px 0 22px}
-.hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;margin:0;letter-spacing:-.02em;max-width:20ch}
-.hero h1 span{color:var(--green)}
-.hero p{color:var(--muted);max-width:44em;margin:14px 0 0;font-size:16px}
-.how{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.how div{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px}
-.how b{color:var(--green);margin-right:6px}
-.grid{display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:start;padding:10px 0 50px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.grid>*{min-width:0}
-@media(max-width:520px){.badge{display:none}.screen{height:600px}.stats{gap:8px}.stat b{font-size:20px}}
-.phone{background:#000;border:1px solid #2a2f35;border-radius:38px;padding:12px;box-shadow:0 0 0 6px #121518,0 40px 80px -30px rgba(0,200,150,.25)}
-.screen{background:#000;border-radius:28px;overflow:hidden;height:680px;display:flex;flex-direction:column}
-.tabs{display:flex;border-bottom:1px solid #1d2024}
-.tab{flex:1;background:none;border:0;color:#8e9299;padding:13px 0;font-weight:600;font-size:14px;cursor:pointer;border-bottom:2px solid transparent}
+:root{--black:#0a0a0a;--ch:#131313;--ch2:#1c1c1c;--gold:#c9a24b;--gold2:#e8d5a0;--goldd:#a5813a;--white:#f7f5f0;--gray:#9b9890;--line:rgba(201,162,75,.18);--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:var(--black);color:var(--white);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input{font:inherit}a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px}
+.logo{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.14em;white-space:nowrap}.logo span{color:var(--gold)}
+.prep{font-size:12px;color:var(--gray);border:1px solid var(--line);padding:5px 12px;border-radius:999px;white-space:nowrap}
+@media(max-width:520px){.prep{display:none}}
+.hero{padding:46px 0 26px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:end}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:32px}}
+.kick{color:var(--gold);font-size:14px;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:0}
+.hero p{color:#c9c5bb;margin:16px 0 0;max-width:40em;font-size:16px}
+.steps{display:grid;gap:10px}
+.st{display:flex;gap:14px;align-items:center;background:var(--ch);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.st b{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:var(--serif);flex:none}
+.st span{font-size:14px;color:#ddd8cc}
+.grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:26px;align-items:start;padding:14px 0 56px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.phone{background:#000;border:1px solid #2a2a2a;border-radius:40px;padding:12px;box-shadow:0 0 0 6px #111,0 40px 90px -30px rgba(201,162,75,.35);max-width:420px;width:100%;margin-inline:auto}
+.screen{background:#000;border-radius:30px;overflow:hidden;height:720px;display:flex;flex-direction:column}
+@media(max-width:520px){.screen{height:640px}}
+.tabs{display:flex;border-bottom:1px solid #1d1d1d}
+.tab{flex:1;background:none;border:0;color:#8e8b84;padding:13px 0;font-weight:600;font-size:14px;cursor:pointer;border-bottom:2px solid transparent}
 .tab[aria-selected=true]{color:#fff;border-bottom-color:#fff}
-.tab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b5c;margin-left:6px;vertical-align:middle}
-.pane{flex:1;overflow:auto;display:none}
-.pane.on{display:flex;flex-direction:column}
-.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #1d2024}
-.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green2));display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
-.av.l{background:linear-gradient(135deg,#6a6f7a,#3a3e46)}
-.un{font-weight:600;font-size:14px}.sub{font-size:12px;color:#8e9299}
-.post{height:250px;background:linear-gradient(160deg,#1b2a3a 0%,#0e1620 50%,#2b2216 100%);position:relative;display:flex;align-items:flex-end;padding:16px;flex:none;overflow:hidden}
-.t1,.t2,.t3{position:absolute;bottom:0;border-radius:4px 4px 0 0}
-.t1{right:60px;width:80px;height:210px;background:linear-gradient(#5d7186,#27323e)}
-.t2{right:160px;width:60px;height:160px;background:linear-gradient(#4a5b6c,#1f2832)}
-.t3{right:14px;width:40px;height:120px;background:linear-gradient(#41505f,#1c242d)}
-.winl{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent 0 12px,rgba(255,214,140,.16) 12px 15px);opacity:.6}
-.post b{position:relative;font-size:18px;display:block}.post small{position:relative;color:#cfd6de;font-size:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b5c;margin-left:6px;vertical-align:middle}
+.pane{flex:1;overflow:auto;display:none;flex-direction:column}.pane.on{display:flex}
+.ph{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #1d1d1d;flex:none}
+.av{width:34px;height:34px;border-radius:50%;background:#0a0a0a;border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:14px;flex:none}
+.av.l{background:linear-gradient(135deg,#6a6f7a,#3a3e46);border:0;color:#fff;font-family:Inter}
+.un{font-weight:600;font-size:14px;display:flex;align-items:center;gap:4px}.sub{font-size:12px;color:#8e8b84}
+.listings{display:flex;gap:6px;padding:8px 10px;flex:none;overflow-x:auto}
+.lb{flex:none;background:#141414;border:1px solid #2a2a2a;color:#cfcac0;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer}
+.lb[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.lb:disabled{opacity:.5;cursor:default}
+.post{height:250px;position:relative;flex:none;overflow:hidden}
+.post svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75) 40%,rgba(0,0,0,.92))}
+.cap .k{font-size:11px;color:var(--gold2)}
+.cap b{display:block;font-family:var(--serif);font-weight:600;font-size:19px}
+.cap small{color:#d8d3c8;font-size:12px}
 .cm{padding:12px 14px;display:flex;flex-direction:column;gap:12px;flex:1}
 .c{display:flex;gap:9px;font-size:14px;line-height:1.35;animation:in .35s ease}
 .c .av{width:28px;height:28px;font-size:11px}
-.c b{margin-right:5px}
-.c.r{margin-left:36px}
-.tag{display:inline-block;margin-top:5px;font-size:11px;color:var(--green);background:rgba(0,200,150,.12);border:1px solid rgba(0,200,150,.35);padding:1px 8px;border-radius:20px}
-.typing{font-size:12px;color:#8e9299;margin-left:36px}
-.inputrow{display:flex;gap:8px;padding:10px;border-top:1px solid #1d2024;flex:none}
-.inputrow input{flex:1;min-width:0;background:#121417;border:1px solid #26292e;border-radius:999px;color:#fff;padding:10px 14px;outline:none}
-.inputrow button{background:var(--green);color:#03251b;border:0;border-radius:999px;padding:0 16px;font-weight:700;cursor:pointer}
+.c b{margin-right:5px}.c.r{margin-left:36px}
+.tag{display:inline-block;margin-top:5px;font-size:11px;color:var(--gold);background:rgba(201,162,75,.1);border:1px solid rgba(201,162,75,.35);padding:1px 8px;border-radius:20px}
+.typing{font-size:12px;color:#8e8b84;margin-left:36px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 10px;flex:none}
-.chip{background:#16191d;border:1px solid #2a2e35;color:#dfe3e8;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer}
+.chip{background:#141414;border:1px solid #2c2c2c;color:#e3ded3;border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer}
+.chip:hover{border-color:var(--gold)}
+.inputrow{display:flex;gap:8px;padding:10px;border-top:1px solid #1d1d1d;flex:none}
+.inputrow input{flex:1;min-width:0;background:#111;border:1px solid #262626;border-radius:999px;color:#fff;padding:10px 14px;outline:none;font-size:16px}
+.inputrow button{background:var(--gold);color:#0a0a0a;border:0;border-radius:999px;padding:0 16px;font-weight:700;cursor:pointer}
 .chat{flex:1;padding:14px;display:flex;flex-direction:column;gap:9px;overflow:auto}
-.m{max-width:80%;padding:10px 14px;border-radius:20px;font-size:14px;line-height:1.35;animation:in .3s ease}
-.in{background:var(--bubble);align-self:flex-start;border-bottom-left-radius:6px}
-.out{background:linear-gradient(135deg,var(--out1),var(--out2));align-self:flex-end;border-bottom-right-radius:6px}
-.note{align-self:center;font-size:11px;color:#80858c}
-.auto{align-self:flex-end;font-size:11px;color:var(--green);margin-top:-4px}
-.empty{color:#8e9299;font-size:13px;text-align:center;margin:auto;padding:30px}
+.m{max-width:82%;padding:10px 14px;border-radius:20px;font-size:14px;line-height:1.4;animation:in .3s ease}
+.in{background:#262626;align-self:flex-start;border-bottom-left-radius:6px}
+.out{background:linear-gradient(135deg,#b88e36,#8a6a28);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.note{align-self:center;font-size:11px;color:#80807a}
+.auto{align-self:flex-end;font-size:11px;color:var(--gold);margin-top:-4px}
+.empty{color:#8e8b84;font-size:13px;text-align:center;margin:auto;padding:30px}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.panel h2{margin:0;font-size:17px;padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.panel h2 small{color:var(--muted);font-weight:500;font-size:12px}
-.tbl{overflow:auto}
-table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:620px}
-th{text-align:left;color:var(--muted);font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;text-transform:none}
-td{padding:11px 14px;border-bottom:1px solid var(--line)}
-tr.new td{background:rgba(0,200,150,.1);animation:flash 1.6s ease}
-@keyframes flash{0%{background:rgba(0,200,150,.45)}100%{background:rgba(0,200,150,.1)}}
+.side{display:flex;flex-direction:column;gap:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--ch);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-family:var(--serif);font-size:26px;color:var(--gold2)}.stat span{color:var(--gray);font-size:12.5px}
+.panel{background:var(--ch);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.panel h2{margin:0;font-family:var(--serif);font-weight:600;font-size:19px;padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.panel h2 small{font-family:Inter;color:var(--gray);font-weight:500;font-size:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:680px}
+th{text-align:left;color:var(--gray);font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px}
+td{padding:11px 14px;border-bottom:1px solid rgba(201,162,75,.08);vertical-align:top}
+tr.new td{background:rgba(201,162,75,.1);animation:fl 1.8s ease}
+@keyframes fl{0%{background:rgba(201,162,75,.4)}100%{background:rgba(201,162,75,.1)}}
 .pill{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
-.hot{background:rgba(255,107,94,.15);color:var(--hot)}.warm{background:rgba(242,180,65,.15);color:var(--warm)}.fu{background:rgba(110,168,255,.15);color:var(--fu)}.cold{background:rgba(255,255,255,.08);color:var(--muted)}
-.side{display:flex;flex-direction:column;gap:20px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
-.stat b{display:block;font-size:24px}.stat span{color:var(--muted);font-size:12.5px}
-.fuwrap{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
-.fubtn{align-self:flex-start;background:#1c2622;border:1px solid rgba(0,200,150,.4);color:var(--green);border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
-.fumsg{background:#0f1513;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:#cfe;display:none}
+.vip{background:rgba(201,162,75,.18);color:var(--gold2)}.hot{background:rgba(255,107,94,.15);color:#ff8a7e}.warm{background:rgba(242,180,65,.14);color:#f2c46a}.fu{background:rgba(110,168,255,.14);color:#8fbaff}.nur{background:rgba(255,255,255,.08);color:var(--gray)}
+.newb{font-size:10px;color:#0a0a0a;background:var(--gold);padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle;font-weight:700}
+.fuw{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.fuw p{margin:0;color:#c9c5bb;font-size:14px}
+.fubtn{align-self:flex-start;background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer}
+.fubtn:disabled{opacity:.6;cursor:default}
+.fumsg{display:none;background:#0f0f0f;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:#e8e3d8}
 .fumsg.on{display:block;animation:in .35s ease}
-.foot{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fumsg b{color:var(--gold)}
+.foot{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--gray);font-size:13px}
 .foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.foot a{color:var(--green)}
+.foot a{color:var(--gold)}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div class="brand"><div class="pv">PV</div>Pixel Vision</div>
- <div class="badge">Demo built for Asaad · sample data</div>
+ <div class="logo">ASAAD <span>ESTATES</span></div>
+ <div class="prep">Prepared for Asaad by Pixel Vision</div>
 </div></header>
 
 <main class="wrap">
  <section class="hero">
-  <h1>Asaad, every comment and DM <span>answered in seconds</span>, even at 2 AM.</h1>
-  <p>Try it yourself. Leave a comment on the post like a buyer would. Watch it reply, move them into your DMs, ask what they need, and drop them into your lead sheet automatically.</p>
-  <div class="how"><div><b>1</b>Comment on the post</div><div><b>2</b>Answer in the DMs</div><div><b>3</b>See the lead land in your sheet</div></div>
+  <div>
+   <div class="kick">For your Instagram · Dubai &amp; Abu Dhabi</div>
+   <h1>Every comment and DM on your listings, answered in seconds.</h1>
+   <p>A buyer comments on your Palm Jumeirah villa at 2 AM. Within seconds they're thanked, moved into your DMs, asked the right questions, and added to your private client list. You start the morning with serious buyers, not unanswered messages.</p>
+  </div>
+  <div class="steps">
+   <div class="st"><b>1</b><span>Pick a listing and comment as a buyer</span></div>
+   <div class="st"><b>2</b><span>Answer the questions in your DMs</span></div>
+   <div class="st"><b>3</b><span>Watch the buyer land in your client list</span></div>
+  </div>
  </section>
 
  <section class="grid">
   <div class="phone"><div class="screen">
-   <div class="tabs" role="tablist">
-    <button class="tab" id="tabPost" role="tab" aria-selected="true">Post</button>
-    <button class="tab" id="tabDm" role="tab" aria-selected="false">DMs<span class="dot" id="dmDot" style="display:none"></span></button>
+   <div class="tabs" role="tablist"><button class="tab" id="tP" role="tab" aria-selected="true">Post</button><button class="tab" id="tD" role="tab" aria-selected="false">DMs<span class="dot" id="dd" hidden></span></button></div>
+   <div class="pane on" id="pP">
+    <div class="ph"><div class="av">A</div><div><div class="un">asaadestates</div><div class="sub">Asaad Estates · Luxury Real Estate</div></div></div>
+    <div class="listings" id="lists"></div>
+    <div class="post" id="post"></div>
+    <div class="cm" id="cm"></div>
+    <div class="chips" id="pc"></div>
+    <form class="inputrow" id="pf"><input id="pi" placeholder="Comment as a buyer…" autocomplete="off" aria-label="Comment"><button>Post</button></form>
    </div>
-
-   <div class="pane on" id="panePost">
-    <div class="ph"><div class="av">A</div><div><div class="un">asaad.mohtisham</div><div class="sub">Business Bay, Dubai</div></div></div>
-    <div class="post"><div class="t2"></div><div class="t1"></div><div class="t3"></div><div class="winl"></div>
-     <div><b>Grade A Office · Business Bay</b><small>12,500 sq ft · Fitted · Canal view</small></div></div>
-    <div class="cm" id="comments">
-     <div class="c"><div class="av l">S</div><div><b>sara.k.ventures</b>Interested, DM me<br><span class="tag">Auto-replied in 2 sec</span></div></div>
-    </div>
-    <div class="chips" id="postChips">
-     <button class="chip">Price?</button><button class="chip">Is it still available?</button><button class="chip">Interested, DM me</button>
-    </div>
-    <form class="inputrow" id="postForm"><input id="postIn" placeholder="Add a comment as a buyer…" autocomplete="off"><button>Post</button></form>
-   </div>
-
-   <div class="pane" id="paneDm">
-    <div class="ph"><div class="av l">Y</div><div><div class="un">you (buyer)</div><div class="sub">Messaging asaad.mohtisham</div></div></div>
-    <div class="chat" id="chat"><div class="empty">Comment on the post first. The DM conversation starts automatically.</div></div>
-    <div class="chips" id="dmChips"></div>
-    <form class="inputrow" id="dmForm"><input id="dmIn" placeholder="Reply as the buyer…" autocomplete="off" disabled><button>Send</button></form>
+   <div class="pane" id="pD">
+    <div class="ph"><div class="av l">Y</div><div><div class="un">You (buyer)</div><div class="sub">Messaging asaadestates</div></div></div>
+    <div class="chat" id="chat"><div class="empty">Comment on a listing first. Your private DM with Asaad starts on its own.</div></div>
+    <div class="chips" id="dc"></div>
+    <form class="inputrow" id="df"><input id="di" placeholder="Reply as the buyer…" autocomplete="off" disabled aria-label="Reply"><button>Send</button></form>
    </div>
   </div></div>
 
   <div class="side">
    <div class="stats">
-    <div class="stat"><b id="sResp">2 sec</b><span>Average reply time</span></div>
-    <div class="stat"><b id="sLeads">4</b><span>Leads this week</span></div>
-    <div class="stat"><b id="sHot">2</b><span>Ready for a call</span></div>
+    <div class="stat"><b>3 sec</b><span>Average reply, day or night</span></div>
+    <div class="stat"><b id="sL">5</b><span>New enquiries this week</span></div>
+    <div class="stat"><b id="sV">2</b><span>Ready for a private call</span></div>
    </div>
    <div class="panel">
-    <h2>Your lead sheet <small>Updates on its own · Google Sheets</small></h2>
-    <div class="tbl"><table>
-     <thead><tr><th>Name</th><th>From</th><th>Looking for</th><th>Budget</th><th>Move-in</th><th>Status</th></tr></thead>
-     <tbody id="rows">
-      <tr><td><b>Fatima H.</b></td><td>DM</td><td>Investment, buy</td><td>AED 8M</td><td>Q1 2027</td><td><span class="pill hot">Hot · call</span></td></tr>
-      <tr><td><b>Sara K.</b></td><td>Comment</td><td>Office, 4k sq ft</td><td>AED 900K/yr</td><td>Mar 2027</td><td><span class="pill fu" id="saraPill">No reply yet</span></td></tr>
-      <tr><td><b>James R.</b></td><td>DM</td><td>Retail unit</td><td>AED 1.2M/yr</td><td>Flexible</td><td><span class="pill warm">Warm</span></td></tr>
-      <tr><td><b>Omar S.</b></td><td>Comment</td><td>Office, 6k sq ft</td><td>AED 1.5M/yr</td><td>Jun 2027</td><td><span class="pill hot">Hot · call</span></td></tr>
-     </tbody>
+    <h2>Private client list <small>Fills itself from Instagram · Google Sheets</small></h2>
+    <div class="scroll"><table>
+     <thead><tr><th>Client</th><th>Listing</th><th>Buying for</th><th>Budget</th><th>Timeline</th><th>Status</th></tr></thead>
+     <tbody id="rows"></tbody>
     </table></div>
    </div>
    <div class="panel">
-    <h2>Automatic follow-ups <small>No lead goes cold</small></h2>
-    <div class="fuwrap">
-     <div style="color:var(--muted);font-size:14px">Sara asked for details but went quiet. Normally she'd be forgotten. Press the button to skip ahead 24 hours.</div>
-     <button class="fubtn" id="fuBtn">Skip ahead 24 hours →</button>
-     <div class="fumsg" id="fuMsg"><b style="color:var(--green)">Sent to Sara K. automatically:</b><br>"Hi Sara, are you still looking at offices in Business Bay? Two new fitted units just came up this week. Want me to send them over?"</div>
+    <h2>Follow-ups that send themselves <small>No enquiry goes cold</small></h2>
+    <div class="fuw">
+     <p>Elena asked about the Emirates Hills estate, then went quiet. Normally she'd be buried in your DMs. Skip ahead a day and see what happens.</p>
+     <button class="fubtn" id="fb">Skip ahead 24 hours</button>
+     <div class="fumsg" id="fm" aria-live="polite"><b>Sent to Elena automatically, in your voice:</b><br>"Good morning Elena, I hope you're well. A private, off-market estate in Emirates Hills has just come to me, overlooking the course and similar to the one you asked about. Would you like the details before it goes public?"</div>
     </div>
    </div>
+   <p style="color:var(--gray);font-size:12px;margin:0">Clients, messages and figures on this page are sample data, built to show how the system works on your account.</p>
   </div>
  </section>
 </main>
 
-<footer class="foot"><div class="wrap"><span>Demo built by Pixel Vision for Asaad. Names and leads are sample data.</span><a href="https://pixelvision.agency">pixelvision.agency</a></div></footer>
+<footer class="foot"><div class="wrap"><span>Built for Asaad Estates by Pixel Vision</span><a href="https://pixelvision.agency">pixelvision.agency</a></div></footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let started=false, step=0, lead={};
-function tab(which){const p=which==='post';$('tabPost').setAttribute('aria-selected',p);$('tabDm').setAttribute('aria-selected',!p);$('panePost').classList.toggle('on',p);$('paneDm').classList.toggle('on',!p);if(!p)$('dmDot').style.display='none'}
-$('tabPost').onclick=()=>tab('post');$('tabDm').onclick=()=>tab('dm');
-function el(cls,html,parent){const d=document.createElement('div');d.className=cls;d.innerHTML=html;parent.appendChild(d);parent.scrollTop=parent.scrollHeight;return d}
-function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-async function comment(text){
- if(!text.trim()||started)return; started=true;
- $('postChips').style.display='none';$('postIn').value='';$('postIn').disabled=true;
- const cm=$('comments');
- el('c','<div class="av l">Y</div><div><b>you</b>'+esc(text)+'</div>',cm);
- const t=el('typing','asaad.mohtisham is replying…',cm);
- await sleep(1600);t.remove();
- el('c r','<div class="av">A</div><div><b>asaad.mohtisham</b>Yes it\'s available! Just sent you the details in your DMs 📩<br><span class="tag">Auto-reply · 1.6 sec</span></div>',cm);
- await sleep(700);$('dmDot').style.display='inline-block';
- await sleep(900);tab('dm');startDm();
-}
-$('postChips').onclick=e=>{if(e.target.classList.contains('chip'))comment(e.target.textContent)};
-$('postForm').onsubmit=e=>{e.preventDefault();comment($('postIn').value)};
-
-const Q=[
- {ask:'Hi! Thanks for your interest in the Business Bay office 🙌 Is this for your own company or an investment?',chips:['My own company','Investment'],key:'type'},
- {ask:'Great. Roughly how much space do you need?',chips:['Under 5k sq ft','5k–10k sq ft','10k+ sq ft'],key:'size'},
- {ask:'And what budget are you working with per year?',chips:['Under AED 1M','AED 1M–3M','AED 3M+'],key:'budget'},
- {ask:'When are you looking to move in?',chips:['Within 3 months','3–6 months','Just looking'],key:'when'},
- {ask:'Perfect. What\'s your name and the best number for Asaad to call you?',chips:['Mohammed, +971 50 123 4821'],key:'contact'}
+{
+const $=i=>document.getElementById(i), sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const villa=`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a44"/><stop offset=".6" stop-color="#c98a4b"/><stop offset="1" stop-color="#e8b36a"/></linearGradient></defs><rect width="400" height="250" fill="url(#sky)"/><circle cx="300" cy="120" r="26" fill="#f6d28a" opacity=".9"/><rect y="150" width="400" height="100" fill="#0f3550"/><rect y="150" width="400" height="6" fill="#f6d28a" opacity=".35"/><rect x="40" y="120" width="220" height="70" fill="#efe6d6"/><rect x="60" y="96" width="160" height="26" fill="#f7f0e4"/><rect x="40" y="118" width="220" height="4" fill="#c9a24b"/><g fill="#2a3b4c"><rect x="56" y="132" width="34" height="38"/><rect x="100" y="132" width="34" height="38"/><rect x="144" y="132" width="34" height="38"/><rect x="188" y="132" width="34" height="38"/></g><rect x="30" y="190" width="250" height="22" fill="#3fb3c9"/><path d="M330 190 q8-40 2-70 M332 120 q-18 0-26 12 M332 120 q16-4 26 8 M332 120 q-6-14-20-16 M332 120 q10-12 24-10" stroke="#1a2a1a" stroke-width="4" fill="none"/></svg>`;
+const office=`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1524"/><stop offset="1" stop-color="#2b2a3a"/></linearGradient></defs><rect width="400" height="250" fill="url(#s2)"/><rect x="150" y="20" width="90" height="230" fill="#2c3a4c"/><rect x="70" y="80" width="70" height="170" fill="#243142"/><rect x="250" y="60" width="60" height="190" fill="#273546"/><rect x="320" y="110" width="60" height="140" fill="#1e2a38"/><g fill="#e8c47a" opacity=".75">${Array.from({length:60},(_,i)=>`<rect x="${158+(i%6)*13}" y="${30+Math.floor(i/6)*21}" width="7" height="10"/>`).join('')}${Array.from({length:24},(_,i)=>`<rect x="${78+(i%4)*15}" y="${90+Math.floor(i/4)*25}" width="7" height="10" opacity="${i%3?1:.3}"/>`).join('')}</g><rect y="225" width="400" height="25" fill="#0d2233"/><rect y="225" width="400" height="3" fill="#c9a24b" opacity=".5"/></svg>`;
+const estate=`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#9cc3d8"/><rect y="160" width="400" height="90" fill="#4f8a3c"/><ellipse cx="320" cy="170" rx="120" ry="20" fill="#6aa24d"/><rect x="60" y="100" width="200" height="80" fill="#f1ebe0"/><rect x="90" y="78" width="140" height="24" fill="#f7f2e8"/><rect x="60" y="98" width="200" height="4" fill="#c9a24b"/><g fill="#2b3a48"><rect x="76" y="116" width="40" height="44"/><rect x="126" y="116" width="70" height="64"/><rect x="206" y="116" width="40" height="44"/></g><rect x="50" y="180" width="220" height="14" fill="#5ec2d6"/><circle cx="330" cy="140" r="16" fill="#2f5d2a"/><rect x="328" y="150" width="4" height="22" fill="#4a3520"/><circle cx="360" cy="150" r="12" fill="#2f5d2a"/></svg>`;
+const L=[
+ {id:'villa',btn:'Palm Jumeirah Villa',k:'Villa · Palm Jumeirah',t:'Palm Jumeirah Villa',s:'Beachfront · private pool · $4.5M – $9.2M',img:villa,reply:'Thank you for your interest in the Palm Jumeirah villa. I\'ve sent the private details to your DMs ✉️'},
+ {id:'office',btn:'Business Bay Office',k:'Commercial · Business Bay',t:'Business Bay Tower Office',s:'Grade-A fitted floors · canal views · $650K – $2.1M',img:office,reply:'Thank you! Floor plans and pricing for Business Bay are in your DMs ✉️'},
+ {id:'estate',btn:'Emirates Hills Estate',k:'Estate · Emirates Hills',t:'Emirates Hills Estate',s:'Golf course views · ultra-private · $6.0M – $9M+',img:estate,reply:'Thank you, this one is offered privately. I\'ve messaged you the details ✉️'}
 ];
-async function bot(text){const chat=$('chat');const t=el('note','typing…',chat);await sleep(1100);t.remove();el('m out',text,chat);el('auto','Sent automatically',chat)}
-function chips(list){const c=$('dmChips');c.innerHTML='';list.forEach(x=>{const b=document.createElement('button');b.className='chip';b.textContent=x;b.onclick=()=>answer(x);c.appendChild(b)})}
-async function startDm(){
- const chat=$('chat');chat.innerHTML='';el('note','now',chat);
- await bot(Q[0].ask);chips(Q[0].chips);$('dmIn').disabled=false;$('dmIn').focus();
+let cur=L[0], started=false, step=0, lead={};
+function tab(p){$('tP').setAttribute('aria-selected',p);$('tD').setAttribute('aria-selected',!p);$('pP').classList.toggle('on',p);$('pD').classList.toggle('on',!p);if(!p)$('dd').hidden=true}
+$('tP').onclick=()=>tab(true);$('tD').onclick=()=>tab(false);
+function add(cls,html,parent){const d=document.createElement('div');d.className=cls;d.innerHTML=html;parent.appendChild(d);parent.scrollTop=parent.scrollHeight;return d}
+function showListing(l){cur=l;$('post').innerHTML=l.img+`<div class="cap"><div class="k">${l.k}</div><b>${l.t}</b><small>${l.s}</small></div>`;
+ $('lists').innerHTML=L.map(x=>`<button class="lb" aria-pressed="${x===l}" data-id="${x.id}"${started?' disabled':''}>${x.btn}</button>`).join('');
+ if(!started){$('cm').innerHTML=`<div class="c"><div class="av l">R</div><div><b>r.alfalasi</b>Is this still available?<br><span class="tag">Answered in 3 sec</span></div></div>`}}
+$('lists').onclick=e=>{const b=e.target.closest('.lb');if(b&&!started)showListing(L.find(x=>x.id===b.dataset.id))};
+$('pc').innerHTML=['Price please?','Is this still available?','Interested, please DM me'].map(t=>`<button class="chip">${t}</button>`).join('');
+$('pc').onclick=e=>{if(e.target.classList.contains('chip'))comment(e.target.textContent)};
+$('pf').onsubmit=e=>{e.preventDefault();comment($('pi').value)};
+async function comment(text){
+ if(!text.trim()||started)return;started=true;$('pc').style.display='none';$('pi').value='';$('pi').disabled=true;
+ $('lists').querySelectorAll('.lb').forEach(b=>b.disabled=true);
+ const cm=$('cm');add('c','<div class="av l">Y</div><div><b>you</b>'+esc(text)+'</div>',cm);
+ const t=add('typing','asaadestates is replying…',cm);await sleep(1700);t.remove();
+ add('c r','<div class="av">A</div><div><b>asaadestates</b>'+cur.reply+'<br><span class="tag">Auto-reply · 2 sec</span></div>',cm);
+ await sleep(700);$('dd').hidden=false;await sleep(1000);tab(false);startDm();
 }
+const Q=()=>[
+ {ask:`Good evening, and thank you for your interest in the ${cur.t}. I'm Asaad, I advise private clients across Dubai and Abu Dhabi. Is this for your own use or as an investment?`,ch:['My own home','Investment','Company headquarters'],k:'use'},
+ {ask:'Wonderful. What budget range are you considering?',ch:['$500K – $2M','$2M – $5M','$5M+'],k:'budget'},
+ {ask:'And what timeline do you have in mind?',ch:['Within 3 months','This year','Just exploring'],k:'when'},
+ {ask:'Would you also like guidance on the UAE Golden Visa with your purchase?',ch:['Yes, please','No, thank you'],k:'visa'},
+ {ask:'Thank you. What name and WhatsApp number should I use to arrange a private call?',ch:['Mohammed, +971 50 123 4821'],k:'contact'}
+];
+let QS=[];
+async function bot(text){const c=$('chat');const t=add('note','typing…',c);await sleep(1150);t.remove();add('m out',esc(text),c);add('auto','Sent automatically',c)}
+function chips(a){$('dc').innerHTML=a.map(x=>`<button class="chip">${esc(x)}</button>`).join('')}
+$('dc').onclick=e=>{if(e.target.classList.contains('chip'))answer(e.target.textContent)};
+async function startDm(){QS=Q();const c=$('chat');c.innerHTML='';add('note','now',c);await bot(QS[0].ask);chips(QS[0].ch);$('di').disabled=false}
 let busy=false;
 async function answer(text){
- if(busy||!text.trim()||step>=Q.length)return;busy=true;
- $('dmChips').innerHTML='';$('dmIn').value='';
- el('m in',esc(text),$('chat'));lead[Q[step].key]=text;step++;
- if(step<Q.length){await bot(Q[step].ask);chips(Q[step].chips)}
- else{await bot('Thank you! Asaad will call you shortly. In the meantime, here are two more fitted offices that match what you\'re after 👇');el('auto','Lead saved to sheet ✓',$('chat'));$('dmIn').disabled=true;addLead()}
+ if(busy||!text.trim()||step>=QS.length)return;busy=true;$('dc').innerHTML='';$('di').value='';
+ add('m in',esc(text),$('chat'));lead[QS[step].k]=text;step++;
+ if(step<QS.length){await bot(QS[step].ask);chips(QS[step].ch)}
+ else{const nm=(lead.contact.split(',')[0]||'').trim();await bot('Thank you'+(nm?', '+nm:'')+'. I\'ll call you personally to arrange a private viewing. In the meantime, I\'ve sent two off-market options that match what you\'re looking for.');add('auto','Added to your private client list ✓',$('chat'));$('di').disabled=true;addLead()}
  busy=false;
 }
-$('dmForm').onsubmit=e=>{e.preventDefault();answer($('dmIn').value)};
+$('df').onsubmit=e=>{e.preventDefault();answer($('di').value)};
+const base=[
+ ['Fatima H.','Palm Jumeirah Villa','Own home · Golden Visa','$5M+','Within 3 months','vip','VIP · call today'],
+ ['Elena V.','Emirates Hills Estate','Investment','$5M+','This year','fu','No reply yet'],
+ ['James R.','DIFC Executive Suites','Company HQ','$500K – $2M','This year','warm','Warm'],
+ ['Omar S.','Business Bay Tower Office','Investment','$2M – $5M','Within 3 months','hot','Hot · call'],
+ ['Wei L.','The Address Residences','Own home','$2M – $5M','Just exploring','nur','Nurture']
+];
+const row=(r,isNew)=>`<tr${isNew?' class="new"':''}><td><b>${esc(r[0])}</b>${isNew?'<span class="newb">New</span>':''}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td><span class="pill ${r[5]}"${r[0]==='Elena V.'?' id="ep"':''}>${esc(r[6])}</span></td></tr>`;
+$('rows').innerHTML=base.map(r=>row(r)).join('');
 function addLead(){
- const name=(lead.contact||'New buyer').split(',')[0].trim()||'New buyer';
- const b=lead.budget||'';const w=lead.when||'';
- let st='<span class="pill hot">Hot · call</span>';
- if(/Just looking/.test(w))st='<span class="pill cold">Nurture</span>';
- else if(/Under AED 1M/.test(b)||/3–6/.test(w))st='<span class="pill warm">Warm</span>';
- const tr=document.createElement('tr');tr.className='new';
- tr.innerHTML='<td><b>'+esc(name)+'</b> <span class="pill hot" style="background:rgba(0,200,150,.15);color:var(--green)">NEW</span></td><td>Comment → DM</td><td>'+esc((lead.type||'')+', '+(lead.size||''))+'</td><td>'+esc(b)+'</td><td>'+esc(w)+'</td><td>'+st+'</td>';
- $('rows').prepend(tr);
- $('sLeads').textContent='5';if(/hot/.test(st))$('sHot').textContent='3';
- if(window.innerWidth<900)setTimeout(()=>tr.scrollIntoView({behavior:'smooth',block:'center'}),600);
+ const name=(lead.contact||'New client').split(',')[0].trim()||'New client';
+ const use={'My own home':'Own home','Investment':'Investment','Company headquarters':'Company HQ'}[lead.use]||lead.use;
+ const buy=use+(/^Yes/i.test(lead.visa||'')?' · Golden Visa':'');
+ let st=['hot','Hot · call'];
+ if(/5M\+/.test(lead.budget)&&!/exploring/i.test(lead.when))st=['vip','VIP · call today'];
+ else if(/exploring/i.test(lead.when))st=['nur','Nurture'];
+ else if(/This year/i.test(lead.when))st=['warm','Warm'];
+ $('rows').insertAdjacentHTML('afterbegin',row([name,cur.t,buy,lead.budget,lead.when,st[0],st[1]],true));
+ $('sL').textContent='6';if(/vip|hot/.test(st[0]))$('sV').textContent='3';
+ if(innerWidth<920)setTimeout(()=>document.querySelector('tr.new').scrollIntoView({behavior:'smooth',block:'center'}),700);
 }
-$('fuBtn').onclick=()=>{$('fuMsg').classList.add('on');$('saraPill').textContent='Follow-up sent';$('fuBtn').disabled=true;$('fuBtn').textContent='24 hours later ✓'};
+$('fb').onclick=()=>{$('fm').classList.add('on');$('ep').textContent='Follow-up sent';$('fb').disabled=true;$('fb').textContent='24 hours later ✓'};
+showListing(L[0]);
+}
 </script>
 </body>
 </html>
