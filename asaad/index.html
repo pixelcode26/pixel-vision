@@ -102,6 +102,48 @@ tr.new td{background:rgba(194,160,103,.1);animation:fl 1.8s ease}
 .fumsg{display:none;background:#121b24;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:#e3e6e8}
 .fumsg.on{display:block;animation:in .35s ease}
 .fumsg b{color:var(--gold)}
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.sec h2,.cta h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 10px}
+.sec .lede{color:#c3c8cc;max-width:40em;margin:0 0 30px;font-size:16px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+@media(max-width:760px){.feat{grid-template-columns:1fr}}
+.f{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:4px 14px}
+.f i{font-style:normal;color:var(--gold);font-size:20px;line-height:1.3}
+.f h3{margin:0;font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.2}
+.f p{grid-column:2;margin:0;color:#b8bec3;font-size:14.5px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 4px;font-family:var(--serif);font-weight:600;font-size:24px}
+.card>p{margin:0 0 16px;color:var(--gray);font-size:14px}
+.wa{background:#0b141a;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.wah{display:flex;align-items:center;gap:10px;color:#e9edef;font-size:13px;font-weight:600}
+.wah span{width:26px;height:26px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#0b141a;font-size:13px}
+.wam{background:#1f2c34;color:#e9edef;border-radius:10px;border-top-left-radius:3px;padding:10px 12px;font-size:13.5px;line-height:1.5;max-width:92%}
+.wam b{color:#fff}.wam small{display:block;text-align:right;color:#8696a0;font-size:11px;margin-top:4px}
+.rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.rep div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.rep b{display:block;font-family:var(--serif);font-size:26px;color:var(--gold2);line-height:1.1}
+.rep span{color:var(--gray);font-size:12px}
+.bar{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;font-size:13px;margin-top:8px}
+@media(max-width:420px){.bar{grid-template-columns:110px 1fr 30px}}
+.bar em{height:8px;border-radius:4px;background:var(--gold);display:block}
+.bar s{text-decoration:none;color:var(--gray);text-align:right}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tl{grid-template-columns:1fr}}
+.tl div{border-top:2px solid var(--gold);padding-top:14px}
+.tl b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;margin-bottom:4px}
+.tl span{color:#b8bec3;font-size:14px}
+.need{display:flex;flex-wrap:wrap;gap:10px}
+.need span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:#d8dcdf}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-family:var(--serif);font-size:21px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:'+';color:var(--gold)}details[open] summary::after{content:'–'}
+details p{color:#b8bec3;margin:10px 0 0;max-width:46em}
+.cta{text-align:center;padding:64px 0}
+.cta h2{margin-bottom:14px}
+.btn{display:inline-block;background:var(--gold);color:#0d141b;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px;margin-top:8px}
 .foot{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--gray);font-size:13px}
 .foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .foot a{color:var(--gold)}
@@ -169,6 +211,77 @@ tr.new td{background:rgba(194,160,103,.1);animation:fl 1.8s ease}
    </div>
    <p style="color:var(--gray);font-size:12px;margin:0">Comments, leads and budgets on this page are sample data, built to show how the system would work on your account.</p>
   </div>
+ </section>
+
+ <section class="sec">
+  <h2>Everything you get</h2>
+  <p class="lede">The demo above is one piece. This is the full system, set up on your account and run for you.</p>
+  <div class="feat">
+   <div class="f"><i>✦</i><h3>Instant replies to every comment</h3><p>Every "price?", "available?" and "DM me" on your posts and reels gets a public reply in seconds, 24/7, so buyers see you're responsive.</p></div>
+   <div class="f"><i>✦</i><h3>A DM that qualifies the buyer</h3><p>Buy or lease, size, budget in AED, fitted or shell & core, move-in date and WhatsApp number. You only talk to people who are serious.</p></div>
+   <div class="f"><i>✦</i><h3>Replies written in your voice</h3><p>Short, professional, how you already talk to clients. Different replies per listing, so it never reads like a bot.</p></div>
+   <div class="f"><i>✦</i><h3>Keyword triggers on any post</h3><p>Add "Comment OFFICE for the floor plan" to a reel and everyone who does gets the floor plan, brochure or payment plan in their DMs.</p></div>
+   <div class="f"><i>✦</i><h3>Your lead list, filled automatically</h3><p>Every buyer lands in a Google Sheet with their answers, the listing they asked about, and a status: VIP, Hot, Warm or Nurture.</p></div>
+   <div class="f"><i>✦</i><h3>Hot lead alerts on WhatsApp</h3><p>When someone with a real budget and a near move-in date finishes the DM, you get a WhatsApp message right away so you can call first.</p></div>
+   <div class="f"><i>✦</i><h3>Automatic follow-ups</h3><p>Buyers who go quiet get a follow-up in your voice inside Instagram's 24-hour window, then on WhatsApp once they've shared their number.</p></div>
+   <div class="f"><i>✦</i><h3>Weekly report</h3><p>How many leads came in, how fast they were answered, and which listings people are asking about most, so you know what to post next.</p></div>
+   <div class="f"><i>✦</i><h3>You can take over anytime</h3><p>Reply yourself in any chat and the system steps back. Hand it back when you're done.</p></div>
+   <div class="f"><i>✦</i><h3>Ongoing changes included</h3><p>New listing, new price, new question to ask? Send it over and it's updated, no extra charge.</p></div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <h2>What lands on your phone</h2>
+  <p class="lede">You don't need to open a dashboard. The important things come to you.</p>
+  <div class="duo">
+   <div class="card">
+    <h3>Hot lead alert</h3><p>Sent the moment a serious buyer finishes the DM.</p>
+    <div class="wa">
+     <div class="wah"><span>✓</span>Lead alerts</div>
+     <div class="wam">🔥 <b>Hot lead: Business Bay turnkey office</b><br>Khaled M. · Buy · 3,000+ sq ft · fitted<br>Budget: AED 7M+ · Move-in: within 3 months<br>WhatsApp: +971 50 *** ****<br>Came from: comment on your reel<small>2:14 AM</small></div>
+    </div>
+   </div>
+   <div class="card">
+    <h3>Weekly report</h3><p>Every Monday morning.</p>
+    <div class="rep"><div><b>41</b><span>New leads</span></div><div><b>3 sec</b><span>Avg. reply</span></div><div><b>9</b><span>Hot or VIP</span></div></div>
+    <div class="bar"><span>Business Bay office</span><em style="width:100%"></em><s>22</s></div>
+    <div class="bar"><span>Downtown office</span><em style="width:55%"></em><s>12</s></div>
+    <div class="bar"><span>Yard Plaza</span><em style="width:32%"></em><s>7</s></div>
+   </div>
+  </div>
+  <p style="color:var(--gray);font-size:12px;margin:14px 0 0">Sample numbers.</p>
+ </section>
+
+ <section class="sec">
+  <h2>Live in about 5 days</h2>
+  <p class="lede">I do the setup. You spend about 20 minutes on it.</p>
+  <div class="tl">
+   <div><b>Day 1</b><span>15-minute call: your listings, the questions you ask buyers, how you like to reply.</span></div>
+   <div><b>Days 2–3</b><span>I connect your Instagram, write every reply in your voice and build your lead sheet.</span></div>
+   <div><b>Day 4</b><span>You test it from a second account and tell me anything to change.</span></div>
+   <div><b>Day 5</b><span>It goes live on all your posts. Weekly reports start the next Monday.</span></div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <h2>What I need from you</h2>
+  <p class="lede">That's it. I handle the rest.</p>
+  <div class="need"><span>Instagram set to a professional account</span><span>Linked to a Facebook page</span><span>A Google account for the lead sheet</span><span>The WhatsApp number for alerts</span><span>Your current listings</span></div>
+ </section>
+
+ <section class="sec">
+  <h2>Questions</h2>
+  <details><summary>Will people know it's automated?</summary><p>The replies are written in your voice and change per listing. Most buyers just see a fast, professional answer. Anything unusual gets handed to you.</p></details>
+  <details><summary>Is this allowed by Instagram?</summary><p>Yes. It runs on Instagram's official messaging tools through Meta, the same way large brands automate their DMs. No passwords shared, no bots logging into your account.</p></details>
+  <details><summary>What about spam or random comments?</summary><p>Only comments that look like buying interest get a reply. Emojis, tags and spam are ignored.</p></details>
+  <details><summary>Can I still reply to people myself?</summary><p>Anytime. As soon as you reply in a chat, the automation stops for that person.</p></details>
+  <details><summary>What if I add a new listing?</summary><p>Send me the post and the details. It's set up for that listing within a day, included.</p></details>
+ </section>
+
+ <section class="cta">
+  <h2>Want this running on your page?</h2>
+  <p class="lede" style="margin:0 auto 10px">Reply to me on Instagram and we'll set up the 15-minute call.</p>
+  <a class="btn" href="https://instagram.com/pixelvision.agency2026" target="_blank" rel="noopener">Message Pixel Vision</a>
  </section>
 </main>
 
